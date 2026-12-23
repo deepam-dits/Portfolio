@@ -35,3 +35,7 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+
+# local notes and docs (kept off GitHub)
+/memory/
+/documentation/
