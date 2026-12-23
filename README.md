@@ -1,162 +1,72 @@
-# Portfolio
+# Deepam Bhardwaj · DevOps Portfolio
 
-A DevOps portfolio styled as a production system. It includes a Docker-build loader, an interactive terminal, a server-room mini-game, and status pages for maintenance and 404.
+> I keep environments healthy, pipelines green and cloud bills sane.
 
-- **Frontend:** React + Vite, served by nginx
-- **Backend:** Python + FastAPI, which sends contact emails, runs the maintenance switch and answers health checks
-- **Runs with:** Docker Compose, using one command on any machine or server
+This is my personal portfolio. I'm Deepam, a DevOps and DevSecOps engineer. I automate the path from commit to production:
+- highly available AWS infrastructure;
+- secure CI/CD pipelines with Jenkins and GitHub Actions;
+- containerised workloads on Docker and Kubernetes;
+- infrastructure as code with Terraform;
+- monitoring with Prometheus and Grafana;
+- cloud costs kept under control.
+
+The site works like a small production system: it boots like a Docker build, has a terminal you can type into and a server room you can walk through, and the contact form opens a ticket.
+
+**Open to DevOps / DevSecOps roles.**
 
 ---
 
-## Run it
+## What's on the site
 
-```bash
-cp .env.example .env        # first time only, then fill in .env (see "Email setup")
-docker compose up -d --build
-```
-
-Then open **http://localhost:8080**. You can change the port with `PORT` in `.env`.
-
-| Command | What it does |
+| Section | What it shows |
 |---|---|
-| `docker compose ps` | container status and health |
-| `docker compose logs -f backend` | backend log (emails, errors) |
-| `docker compose restart backend` | apply `.env` changes (e.g. maintenance on/off) |
-| `docker compose down` | stop everything |
+| **Intro** | Who I am and what I work on, with a typed `$ROLE` line and a pixel server-room game |
+| **Services** | What I take care of: environments, CI/CD, cloud cost and infrastructure as code |
+| **Work** | Projects I've worked on: the goal, what I did and the tools I used |
+| **Process** | How a change moves from plan to production, shown as a pipeline run |
+| **Stack** | The tools I use and how often I use them |
+| **Experience** | My career so far |
+| **Terminal** | A shell on `visitor@deepam-prod` you can type commands into |
+| **Contact** | "Open a ticket": your message lands in my inbox and you get a confirmation email |
 
-### Run without Docker (development)
+## Things to try
 
-```bash
-# backend
-cd backend
-python -m venv .venv && .venv\Scripts\activate      # Windows  (Linux/macOS: source .venv/bin/activate)
-pip install -r requirements-dev.txt
-uvicorn app.main:app --reload --port 8000           # reads ../.env automatically
+- **Walk the server room.** Use the arrow keys, or the on-screen pad on a phone, and press **E** to open a rack. Every rack holds part of the portfolio.
+- **Use the terminal.** Type `help`. Then try `whoami`, `skills`, `projects`, `terraform plan` or `sudo hire`. **Tab** completes commands.
+- **Open a ticket.** Pick a priority and write your message. The confirmation email gives you a ticket ID such as `DPM-20261223-4821`.
+- **Find a dead end.** Any unknown address shows a traceroute-style 404 page.
 
-# frontend (second terminal)
-cd frontend
-npm install
-npm run dev                                         # http://localhost:5173, /api is forwarded to :8000
-```
-
-Run the backend tests with `cd backend && pytest`.
+Your first visit opens with a short Docker build log. Click or press any key to skip it.
 
 ---
 
-## Structure
+## How it's built
+
+The portfolio runs the way I'd run any small production service: two containers, one command, and no secrets in the code.
 
 ```
-Portfolio/
-├── frontend/                       React app
-│   ├── index.html                  page shell (+ tiny scripts that run before first paint)
-│   ├── src/
-│   │   ├── main.jsx                starts React
-│   │   ├── App.jsx                 picks the screen: maintenance / main / 404
-│   │   ├── site.js                 attaches each section's behaviour after the page mounts
-│   │   ├── screens/
-│   │   │   ├── Main/               the portfolio page (puts all sections together)
-│   │   │   ├── Loader/             Docker-build loader, first visit only
-│   │   │   ├── Maintenance/        M2 status page
-│   │   │   ├── NotFound/           N5 traceroute 404
-│   │   │   └── StatusScreen/       styles + scroll lock shared by Maintenance and 404
-│   │   ├── sections/               parts of the main page, top to bottom
-│   │   │   ├── Nav/  Hero/  Services/  Work/  Process/
-│   │   │   └── Stack/  Experience/  Terminal/  Contact/  Footer/
-│   │   ├── components/             Modal, CertViewer, Toast
-│   │   ├── game/serverRoom.js      the pixel server-room game
-│   │   ├── config/site-data.js     ← your details, skills, projects, certificates
-│   │   ├── api/client.js           the only file that calls the backend
-│   │   ├── lib/                    shared helpers, page reveal, game↔modal bridge
-│   │   └── styles/                 global base / layout / effects + index.js (CSS order)
-│   ├── public/                     favicon, and later resume PDF + certificate images
-│   ├── nginx.conf                  serves the site, sends /api/* to the backend
-│   └── Dockerfile
-│
-├── backend/                        FastAPI, one API shared by every screen
-│   ├── app/
-│   │   ├── main.py                 creates the app, mounts routes under /api
-│   │   ├── config.py               reads every setting from environment variables
-│   │   ├── routes/                 health.py · status.py · contact.py
-│   │   ├── services/               email.py (SMTP) · rate_limit.py
-│   │   ├── models/ticket.py        validation of the contact form
-│   │   └── templates/              the two email layouts
-│   ├── tests/                      pytest
-│   └── Dockerfile
-│
-├── docker-compose.yml              runs frontend + backend together
-├── .env.example                    every setting, empty (committed)
-└── .env                            your real settings (never committed)
+browser ──► nginx  (frontend container) ──/api──► FastAPI  (backend container) ──► Gmail SMTP
+            serves the React site                 contact tickets · health check
+                                                  maintenance switch
 ```
 
-### One folder per part, styles split per device
+- **Frontend:** React and Vite, served by nginx, with separate layouts for phone, tablet and desktop.
+- **Backend:** Python and FastAPI. It checks each ticket, filters out bots, limits how many tickets one visitor can send, and emails the ticket to me.
+- **Containers:** Docker Compose runs both containers as non-root users, with health checks. Only nginx is published, and the backend can be reached only through it.
+- **Configuration:** every setting comes from environment variables. Secrets stay out of Git and out of the images.
+- **Maintenance mode:** one setting switches every visitor to a status page, with no code change.
+- **Tests:** the backend has automated tests run with pytest.
 
-Every screen, section and component has its own folder:
+## Repository layout
 
 ```
-sections/Hero/
-├── Hero.jsx          markup
-├── Hero.css          desktop / laptop (base)
-├── Hero.tablet.css   tablet: 601–1000px
-├── Hero.mobile.css   phone: up to 600px
-└── roleTyper.js      behaviour (typed $ROLE line)
+frontend/            the React site and its nginx config
+backend/             the FastAPI service and its tests
+docker-compose.yml   runs both containers together
 ```
 
-`src/styles/index.js` imports every stylesheet in cascade order. When you add a new CSS file, add it there.
-
 ---
 
-## API
+## Contact
 
-nginx serves everything under `/api/`, on the same address as the site.
-
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/api/healthz` | `{"status":"ok"}`, used by the Docker health checks |
-| GET | `/api/status` | `{"maintenance": bool, "back_by": "HH:MM" \| null}` |
-| POST | `/api/contact` | contact ticket → emails you + confirmation to the visitor |
-| GET | `/api/docs` | interactive API docs (only when `APP_ENV=development`) |
-
-The contact endpoint:
-- validates every field
-- drops bots that fill the hidden honeypot field
-- allows `RATE_LIMIT_COUNT` tickets per visitor every `RATE_LIMIT_WINDOW_SECONDS`
-
----
-
-## Email setup (free: Gmail SMTP)
-
-1. In your Google Account, open **Security** and turn on **2-Step Verification**.
-2. In the same place, search for **App passwords** and create one (name it `portfolio`). Copy the 16-character code.
-3. In `.env`:
-   ```
-   SMTP_USER=<your gmail address>
-   SMTP_PASSWORD=<the 16-character app password>
-   MAIL_TO=<where tickets should arrive>
-   ```
-4. Apply the change with `docker compose up -d` (or `docker compose restart backend`).
-
-To test without sending real mail, set `MAIL_DRY_RUN=true`. The emails are then written to `docker compose logs backend` instead. Gmail allows about 500 emails a day.
-
----
-
-## Screens
-
-| Screen | When | How to see it |
-|---|---|---|
-| Loader | first visit only | open the site in a private window |
-| Maintenance | `MAINTENANCE=true` in `.env`, then restart the backend | or add `#maintenance` to the address to preview it |
-| 404 | any unknown path or `#address` | e.g. `/nothing-here` |
-
----
-
-## Security
-
-- Secrets live only in `.env`. `.gitignore` keeps it out of Git, and `.dockerignore` keeps it out of the images.
-- Both containers run as non-root users. Only the frontend port is published, and the backend is reachable only through nginx.
-- nginx adds security headers and limits request size. The backend validates all input, rate-limits tickets and escapes everything placed in emails.
-
----
-
-## Edit your content
-
-Change `frontend/src/config/site-data.js`, which holds your links, skills, projects, pipeline steps, career and certificates. Then rebuild with `docker compose up -d --build`.
+Open a ticket on the site, or email **deepam.devops@gmail.com**.
