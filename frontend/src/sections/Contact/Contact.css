@@ -25,7 +25,7 @@ label.f,div.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-si
 .f textarea{height:96px;min-height:96px;resize:none;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
 .f textarea::-webkit-scrollbar{display:none;width:0}
 .frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.res{font-size:14px;color:var(--mute);min-height:1.4em}
+.res{font-size:14px;color:var(--mute);min-height:1.4em;text-align:center}
 .res.ok{color:var(--grn)}
 .res.err{color:#ff8a7a}
 @keyframes cpop{40%{transform:scale(1.04)}}
@@ -56,7 +56,7 @@ footer .wrap{max-width:none;padding:0 clamp(16px,2.5vw,36px);display:flex;justif
 #cform .f :is(input,textarea).err.jig{animation:cshake .35s ease}
 .fh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* create ticket: slide-across send button */
-.sbw{position:relative;width:100%;max-width:340px;margin:12px auto 0}
+.sbw{position:relative;width:100%;max-width:340px;margin:32px auto 0}
 #csub{position:relative;width:100%;height:54px;border:0;border-radius:999px;background:var(--yel);color:#14121f;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;transition:background .35s,box-shadow .3s,transform .12s}
 #csub:hover{box-shadow:0 4px 12px rgba(255,210,63,.16)}
 #csub:active{transform:scale(.985)}
@@ -83,5 +83,5 @@ footer .wrap{max-width:none;padding:0 clamp(16px,2.5vw,36px);display:flex;justif
 @keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
 #csub.bad{background:#ff9b8c;animation:cshake .45s ease}
 #csub.bad .k{color:#ff9b8c}
-.sbw .badge{position:absolute;top:-30px;right:0;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;color:#0d1a12;background:var(--grn);padding:5px 10px;border-radius:999px;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .3s,transform .35s cubic-bezier(.4,1.6,.5,1);pointer-events:none}
+.sbw .badge{position:absolute;top:-36px;right:0;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;color:#0d1a12;background:var(--grn);padding:5px 10px;border-radius:999px;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .3s,transform .35s cubic-bezier(.4,1.6,.5,1);pointer-events:none}
 #csub.done+.badge{opacity:1;transform:none}
