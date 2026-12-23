@@ -1,0 +1,87 @@
+/* honeypot field: hidden from people, bots fill it in */
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+/* contact */
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.cl a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;flex-wrap:wrap}
+.cl a span{color:var(--mute);font-weight:400;overflow-wrap:anywhere}
+form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px}
+#cform{transition:border-color .25s,box-shadow .25s}
+#cform:hover,#cform:focus-within{border-color:#4a4370;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 1px rgba(255,210,63,.08)}
+#cform:focus-within{border-color:rgba(255,210,63,.45)}
+label.f,div.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.dd{position:relative}
+.ddb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-family:inherit;font-size:16px;font-weight:400;color:var(--ink);cursor:pointer;text-align:left;transition:border-color .2s}
+.ddb:hover{border-color:#4a4368}
+.ddb:focus:not(:focus-visible){outline:none}
+.ddb i{font-style:normal;color:var(--mute);transition:transform .2s}
+.dd.open .ddb{border-color:var(--yel)}
+.dd.open .ddb i{transform:rotate(180deg);color:var(--yel)}
+.ddl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;list-style:none;margin:0;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 32px rgba(0,0,0,.5);outline:none}
+.ddl li{display:flex;justify-content:space-between;padding:10px 12px;border-radius:6px;cursor:pointer;font-weight:400;font-size:15px;color:var(--mute)}
+.ddl li:hover,.ddl li.act{background:rgba(255,210,63,.1);color:var(--ink)}
+.ddl li[aria-selected=true]{color:var(--yel)}
+.ddl li[aria-selected=true]::after{content:"✓"}
+.f input,.f textarea,.f select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-size:16px;color:var(--ink)}
+.f textarea{height:96px;min-height:96px;resize:none;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
+.f textarea::-webkit-scrollbar{display:none;width:0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.res{font-size:14px;color:var(--mute);min-height:1.4em}
+.res.ok{color:var(--grn)}
+.res.err{color:#ff8a7a}
+@keyframes cpop{40%{transform:scale(1.04)}}
+.res a{margin-right:10px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
+footer .wrap{max-width:none;padding:0 clamp(16px,2.5vw,36px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* ticket card: mild heartbeat glow to invite the visitor; stops on hover/typing */
+#cform.rv.in{animation:cbeat 10s ease-in-out 1.2s infinite}
+#cform.rv.in:hover,#cform.rv.in:focus-within,#cform.sent{animation:none}
+@keyframes cbeat{0%,62%,100%{box-shadow:0 0 0 0 rgba(255,210,63,0);border-color:var(--line)}
+ 72%{box-shadow:0 0 0 4px rgba(255,210,63,.08),0 0 26px rgba(255,210,63,.08);border-color:rgba(255,210,63,.38)}
+ 80%{box-shadow:0 0 0 1px rgba(255,210,63,.02);border-color:rgba(255,210,63,.14)}
+ 88%{box-shadow:0 0 0 3px rgba(255,210,63,.06),0 0 20px rgba(255,210,63,.06);border-color:rgba(255,210,63,.28)}}
+/* create ticket: softer hover, shake + mild red when something is missing */
+@keyframes cshake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+#cform .f :is(input,textarea).bad{border-color:rgba(255,138,122,.75);box-shadow:0 0 0 3px rgba(255,138,122,.12);transition:border-color .2s,box-shadow .2s}
+#shell{box-sizing:border-box}
+#shell .wrap{height:100%;display:flex;flex-direction:column}
+#shell .sub{margin-bottom:20px}
+#shell .term{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:960px}
+#shell .tout{flex:none;height:clamp(300px,calc(100vh - 490px),420px)}
+/* form text: one consistent font/weight for inputs and dropdowns */
+#cform .f input,#cform .f textarea,#cform .ddb,#cform .ddl li{font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:16px;letter-spacing:0}
+#cform .ddl li{font-size:15px}
+#cform .f input::placeholder,#cform .f textarea::placeholder{font-weight:400;color:#6f6990}
+/* inline field check on leaving a field */
+#cform .f :is(input,textarea).err{border-color:rgba(255,138,122,.75);box-shadow:0 0 0 3px rgba(255,138,122,.12)}
+#cform .f :is(input,textarea).err.jig{animation:cshake .35s ease}
+.fh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* create ticket: slide-across send button */
+.sbw{position:relative;width:100%;max-width:340px;margin:12px auto 0}
+#csub{position:relative;width:100%;height:54px;border:0;border-radius:999px;background:var(--yel);color:#14121f;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;transition:background .35s,box-shadow .3s,transform .12s}
+#csub:hover{box-shadow:0 4px 12px rgba(255,210,63,.16)}
+#csub:active{transform:scale(.985)}
+#csub:focus:not(:focus-visible){outline:none}
+#csub .t{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .3s}
+#csub .k{position:absolute;top:5px;left:5px;width:44px;height:44px;border-radius:50%;background:#14121f;color:var(--yel);display:grid;place-items:center;transition:left .7s cubic-bezier(.6,0,.3,1),background .3s,color .3s,transform .4s cubic-bezier(.5,1.6,.5,1)}
+#csub .k svg{position:absolute;width:20px;height:20px;transition:opacity .25s,transform .3s}
+#csub .k .ok{opacity:0;transform:scale(.4)}
+#csub .k .ok path{stroke-dasharray:24;stroke-dashoffset:24}
+#csub .k .sp{position:absolute;inset:6px;border-radius:50%;border:2.5px solid rgba(255,210,63,.25);border-top-color:var(--yel);opacity:0}
+#csub .ring{position:absolute;top:5px;left:calc(100% - 49px);width:44px;height:44px;border-radius:50%;border:2px solid var(--grn);opacity:0;pointer-events:none}
+#csub.go{pointer-events:none}
+#csub.go .k{left:calc(100% - 49px)}
+#csub.go .t{opacity:0}
+#csub.wait .k .ar{opacity:0}
+#csub.wait .k .sp{opacity:1;animation:rspin .7s linear infinite}
+#csub.done{background:var(--grn)}
+#csub.done .t{opacity:1;color:#0d1a12}
+#csub.done .k{color:var(--grn);transform:scale(1.06)}
+#csub.done .k .ar{opacity:0}
+#csub.done .k .ok{opacity:1;transform:none}
+#csub.done .k .ok path{transition:stroke-dashoffset .45s .1s ease;stroke-dashoffset:0}
+#csub.done .ring{animation:ring .9s ease-out}
+@keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
+#csub.bad{background:#ff9b8c;animation:cshake .45s ease}
+#csub.bad .k{color:#ff9b8c}
+.sbw .badge{position:absolute;top:-30px;right:0;font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;color:#0d1a12;background:var(--grn);padding:5px 10px;border-radius:999px;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .3s,transform .35s cubic-bezier(.4,1.6,.5,1);pointer-events:none}
+#csub.done+.badge{opacity:1;transform:none}

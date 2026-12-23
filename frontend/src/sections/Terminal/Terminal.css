@@ -1,0 +1,76 @@
+/* terminal */
+.term{background:#0b0a12;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-family:"JetBrains Mono",monospace;font-size:14px}
+.tbar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#16131f;color:var(--mute);font-size:12px}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#3a3456}
+.tbar i:first-child{background:var(--red)}
+.tbar span{margin-left:8px}
+.tout{height:320px;overflow-y:auto;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d5d1ea}
+.tout .p{color:var(--yel);font-weight:600}
+.tout .r{color:var(--red)}
+.tout .m{color:#7d7896}
+.tin{display:flex;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.tin label{color:var(--yel);font-weight:600;white-space:nowrap}
+.tin input{flex:1;background:transparent;border:0;outline:none;font:16px "JetBrains Mono",monospace;min-height:36px;color:#fff}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.quick button{min-height:40px;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:0 12px;font-family:"JetBrains Mono";font-size:13px;cursor:pointer}
+.term.skw{font-size:15px}
+.skt{padding:16px 20px;overflow-x:auto}
+.skt table{border-collapse:collapse;width:100%;min-width:420px}
+.skt th{text-align:left;font-weight:400;color:#7d7896;font-size:12px;padding:0 24px 10px 0;letter-spacing:.04em}
+.skt td{padding:7px 24px 7px 0;white-space:nowrap;color:#e9e6f5}
+.skt td.t{color:var(--yel);font-weight:600}
+.skt .lv{letter-spacing:3px}
+.skt .lv i{font-style:normal;color:#3d3760;transition:color .3s}
+.skt .lv i.f{color:var(--grn);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 7px rgba(124,242,154,.85)}}
+.skt .lv .lvt{letter-spacing:normal;margin-left:12px;font-family:"JetBrains Mono";font-size:12px;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:2px 10px;vertical-align:middle}
+.skt .lv .lvt.a{color:var(--grn);border-color:rgba(124,242,154,.35)}
+.certs{margin-top:40px}
+.certs .ck{font-family:"JetBrains Mono";font-size:13px;color:var(--grn)}
+.certs h3{font-size:22px;margin:6px 0 4px}
+.certs p.cs{color:var(--mute);margin:0 0 16px;font-size:15px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.cert{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:center;transition:border-color .25s,box-shadow .25s}
+.cert:hover{border-color:rgba(255,210,63,.55);box-shadow:0 0 0 1px rgba(255,210,63,.12),0 0 22px rgba(255,210,63,.12)}
+.cert .bd{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,210,63,.12);color:var(--yel);flex:none}
+.cert .bd svg{width:24px;height:24px}
+.cert h4{margin:0 0 2px;font-family:"Inter Tight";font-size:17px}
+.cert small{display:block;color:var(--mute);font-size:13px}
+.cert .cdl{margin-left:auto;flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--yel);transition:transform .12s}
+.cert .cdl svg{width:18px;height:18px}
+.cert .cdl:active{transform:scale(.9)}
+.cert .cdl:focus:not(:focus-visible){outline:none}
+#rerun{animation:rr 3.2s ease-in-out infinite}
+#rerun:hover{border-color:var(--grn);animation:none}
+@keyframes rr{50%{border-color:rgba(124,242,154,.55);box-shadow:0 0 0 3px rgba(124,242,154,.09)}}
+.rri{display:inline-block;animation:rspin 5.5s linear infinite}
+@keyframes rspin{to{transform:rotate(360deg)}}
+.rsm{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.rsm span{color:var(--mute)}
+#resumeBtn2{transition:transform .2s,box-shadow .2s,background .2s}
+#resumeBtn2 .dla{color:inherit;display:inline-block}
+#resumeBtn2:hover{transform:translateY(-2px);background:#ffdd66;box-shadow:0 6px 18px rgba(255,210,63,.35)}
+#resumeBtn2:hover .dla{animation:dlb .8s ease-in-out infinite}
+@keyframes rarr{0%,40%,100%{transform:translateY(0)}10%{transform:translateY(3px)}20%{transform:translateY(-2px)}30%{transform:translateY(3px)}}
+@keyframes rbeat{0%,40%,100%{transform:translateY(-2px) scale(1)}10%{transform:translateY(-2px) scale(1.03)}20%{transform:translateY(-2px) scale(1)}30%{transform:translateY(-2px) scale(1.025)}}
+@media(prefers-reduced-motion:reduce){#resumeBtn2{animation:none}}
+@keyframes dlb{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.seg i.f{background:var(--yel)}
+.pill.a{color:var(--yel);border-color:rgba(255,210,63,.4)}
+/* terminal: blinking block cursor so visitors see where to type */
+.tw{position:relative;flex:1;display:flex;min-width:0}
+#tin{caret-color:transparent}
+.tcur{position:absolute;left:0;top:50%;width:9px;height:18px;margin-top:-9px;background:var(--yel);pointer-events:none;animation:bk 1s steps(1) infinite}
+.tcur.typing{animation:none}
+.tcur{mix-blend-mode:difference}
+/* terminal scrollbar: thin line in the terminal's colours, no arrows */
+.tout::-webkit-scrollbar{width:6px;height:6px}
+.tout::-webkit-scrollbar-track{background:transparent}
+.tout::-webkit-scrollbar-thumb{background:#3a3456;border-radius:6px}
+.tout::-webkit-scrollbar-thumb:hover{background:var(--yel)}
+.tout::-webkit-scrollbar-button{display:none;width:0;height:0}
+.tout::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tout{scrollbar-width:thin;scrollbar-color:#3a3456 transparent}}
+/* terminal card: focus glow when typing */
+#term{transition:border-color .25s,box-shadow .25s}
+#term:focus-within{border-color:rgba(255,210,63,.5);box-shadow:0 0 0 1px rgba(255,210,63,.12),0 0 28px rgba(255,210,63,.10)}

@@ -1,0 +1,16 @@
+.xs .xsp{width:min(720px,100%)}
+.xs .xcomp{border:1px solid #2f2a45;border-radius:12px;background:#1b1828;overflow:hidden;margin-top:22px}
+.xs .xcomp div{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-top:1px solid #2f2a45;font-size:14.5px}
+.xs .xcomp div:first-child{border-top:0}
+.xs .xst{font:500 12px "JetBrains Mono",monospace;display:inline-flex;align-items:center;gap:8px;color:#ffd23f}
+.xs .xbars{position:relative;display:flex;gap:.5%;margin-top:26px}
+.xs .xbars i{flex:1;aspect-ratio:1;border-radius:18%;background:#7cf29a;opacity:.25;transition:opacity .25s}
+.xs .xbars i.w{background:#ffd23f}
+.xs .xbars i.on{opacity:.75}
+.xs .xbars i.w.on{opacity:1;animation:xsglow 1.4s ease-in-out infinite}
+@keyframes xsglow{50%{box-shadow:0 0 0 3px rgba(255,210,63,.2),0 0 12px rgba(255,210,63,.5)}}
+.xs .xnow{position:absolute;top:-6px;bottom:-6px;width:2px;background:#f2f0fa;left:0;box-shadow:0 0 8px rgba(255,255,255,.6);transition:left .08s linear}
+.xs .xnow::before{content:"now";position:absolute;top:-16px;left:-11px;font:10px "JetBrains Mono",monospace;color:#f2f0fa}
+.xs .xtl{margin-top:18px;border-left:2px solid #2f2a45;padding-left:16px;text-align:left}
+.xs .xtl p{margin:0 0 12px;font-size:13.5px;color:#aaa4c8}
+.xs .xtl b{display:block;font:500 12px "JetBrains Mono",monospace;color:#6f6990;margin-bottom:2px}

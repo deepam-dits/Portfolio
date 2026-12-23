@@ -1,0 +1,27 @@
+/* boot: pipeline loader */
+#boot{position:fixed;inset:0;z-index:100;background:#0a0910;color:#cfd6df;font-family:"JetBrains Mono",monospace;display:grid;place-items:center;padding:24px;cursor:pointer;transition:opacity .55s}
+#boot.out{opacity:0;pointer-events:none}
+.bx{width:min(860px,100%);text-align:center}
+.bx .wf{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0 2px;color:#7d7896;font-size:14px;padding:9px 16px;border:1px solid #2f2a45;border-radius:999px;background:rgba(27,24,40,.6)}
+.bx .wf b{color:var(--yel);font-weight:500}
+.bx .wd{width:8px;height:8px;border-radius:50%;background:var(--yel);margin-right:10px;box-shadow:0 0 0 3px rgba(255,210,63,.15);animation:wdp 1.2s ease-in-out infinite}
+.bx .wd.ok{background:var(--grn);box-shadow:0 0 0 3px rgba(124,242,154,.15);animation:none}
+@keyframes wdp{50%{opacity:.35}}
+.bmid{margin:26px auto 18px;height:350px;display:flex;align-items:flex-start;justify-content:center}
+.dlog{text-align:left;display:inline-block;font-size:13px;line-height:1.75;min-width:min(520px,100%);max-width:100%}
+.dlog div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:dlin .3s ease both}
+@keyframes dlin{from{opacity:0;transform:translateY(4px)}}
+.bx .tm .d{color:#57526f}
+.bx .tm{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:3.3em;white-space:nowrap}
+.bx .tm .ck{display:block;opacity:0;transform:translateY(8px);transition:opacity .7s .1s ease,transform .9s .05s cubic-bezier(.25,.8,.3,1)}
+.bx .tm.fin .ck{opacity:1;transform:none}
+.dlog .y{color:var(--yel)}
+.dlog .ok{color:var(--grn)}
+.dlog .m{color:#aaa4c8}
+.dlog .d{color:#57526f}
+.bx .tm{font-size:14px;color:#7d7896;min-height:1.6em}
+.bx .tm .ok{color:var(--grn);font-weight:600}
+.bx .who{font-family:"Inter Tight";font-weight:700;font-size:clamp(26px,4vw,40px);color:#fff;margin-top:12px;opacity:0;transform:translateY(6px);transition:.4s}
+.bx .who.on{opacity:1;transform:none}
+.bx small{display:block;margin-top:26px;color:#57526f;font-size:12px}
+.ticker .ok{color:var(--grn)}

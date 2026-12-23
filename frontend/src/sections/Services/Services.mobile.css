@@ -1,0 +1,3 @@
+@media(max-width:600px){
+ .caps{grid-template-columns:minmax(0,1fr)}
+}

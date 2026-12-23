@@ -1,0 +1,37 @@
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(18,16,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:64px;max-width:none;padding:0 clamp(16px,2.5vw,36px)}
+.logo{font-family:"JetBrains Mono";font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo b{color:var(--yel);font-weight:600}
+.health{display:flex;align-items:center;gap:8px;font-family:"JetBrains Mono";font-size:12px;color:var(--grn);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 3px rgba(124,242,154,.18);flex:none;animation:pulse 1.4s infinite}
+.nav.alarm .health{color:var(--red)}
+.nav.alarm .dot{background:var(--red);box-shadow:0 0 0 3px rgba(255,107,90,.25)}
+.links{margin-left:auto;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:4px;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{text-decoration:none;color:var(--mute);font-size:15px;padding:7px 12px;border-radius:6px;white-space:nowrap;border:1px solid var(--line)}
+.links a:hover,.links a.on{color:var(--ink);background:var(--panel);border-color:#4a4368}
+.nav .btn{min-height:40px;padding:0 14px;font-size:15px}
+.links a{transition:color .2s,background .2s,border-color .2s,transform .2s}
+.links a:hover{transform:translateY(-1px);border-color:rgba(255,210,63,.55);color:var(--ink)}
+.links a.on{border-color:rgba(255,210,63,.4)}
+.nav .btn.y{transition:transform .2s,box-shadow .2s,background .2s}
+.nav .btn.y:hover{transform:translateY(-2px);background:#ffdd66;box-shadow:0 6px 18px rgba(255,210,63,.35)}
+/* nav Hire me: short wiggle every ~8s to draw the eye; pauses on hover */
+.nav .btn.y{animation:hwig 8s ease-in-out 3s infinite}
+.nav .btn.y:hover,.nav .btn.y:focus-visible,.nav .btn.y:active{animation:none}
+@keyframes hwig{0%,88%,100%{transform:none}90%{transform:rotate(-4deg)}92%{transform:rotate(4deg)}94%{transform:rotate(-3deg)}96%{transform:rotate(2deg)}98%{transform:rotate(-1deg)}}
+/* ===== phone: menu button + dropdown ===== */
+.mtog{display:none}
+.mmenu{display:none}
+/* status: full text on tablet, dot only on phone (+ full text inside the menu) */
+.mhealth{display:none}
+.nav .btn{white-space:nowrap}
+.mmenu .mdh,.mmenu .mhire{display:none}
+/* smooth close for the ☰ menu (mirrors the open animation) */
+@keyframes mmout{to{opacity:0;transform:translateY(-6px)}}
+@keyframes mbkout{to{opacity:0}}
+@keyframes mdrout{to{transform:translateX(100%)}}
+.mmenu.closing{animation:mmout .22s ease forwards!important;pointer-events:none}
+.mback.closing{animation:mbkout .25s ease forwards!important;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.mmenu.closing,.mback.closing{animation:none!important}}

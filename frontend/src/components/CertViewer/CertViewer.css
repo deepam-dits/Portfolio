@@ -1,0 +1,16 @@
+.cert .cdl{cursor:pointer;font:inherit}
+.cdlg{padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);width:min(880px,92vw);max-height:88vh;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.cdlg::backdrop{background:rgba(8,7,14,.72);backdrop-filter:blur(3px)}
+.cdlg[open]{animation:cdin .25s ease}
+@keyframes cdin{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.cdh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:#16131f}
+.cdh b{display:block;font-family:"Inter Tight";font-size:17px}
+.cdh small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.cdx{margin-left:auto;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;font-size:14px;transition:transform .12s}
+.cdx:active{transform:scale(.92)}
+.cdx:focus:not(:focus-visible){outline:none}
+.cdb{padding:18px;background:#0b0a12;display:grid;place-items:center;min-height:320px;max-height:calc(88vh - 70px);overflow:auto;scrollbar-width:none}
+.cdb::-webkit-scrollbar{display:none}
+.cdb img{max-width:100%;height:auto;border-radius:6px;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.cdb iframe{width:100%;height:70vh;border:0;border-radius:6px;background:#fff}
+.cdb .ph{color:var(--mute);font-family:"JetBrains Mono";font-size:13px;text-align:center;border:1px dashed var(--line);border-radius:10px;padding:48px 24px;width:100%}

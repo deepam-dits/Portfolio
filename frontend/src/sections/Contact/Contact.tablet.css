@@ -1,0 +1,4 @@
+@media(max-width:1000px){
+ #contact .cg{grid-template-columns:minmax(0,1fr)}
+ #contact .wrap{max-width:720px}
+}

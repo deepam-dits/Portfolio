@@ -1,0 +1,10 @@
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}
+.sk{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.sk .m{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.sk .m i{display:block;height:100%;width:0;background:var(--yel);border-radius:4px;transition:width 1s ease}
+.sk small{color:var(--mute);font-size:13px;text-align:right;white-space:nowrap}
+.road{margin-top:30px}
+.road h3{font-size:16px;margin-bottom:12px;color:var(--mute);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1.5px dashed #5b5480;border-radius:20px;padding:5px 12px;font-size:14px}

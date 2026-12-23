@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepam · DevOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident engineer, a little playful, never gimmicky.
+   IDEA: the portfolio is a production cluster you can operate - pods are sections, career is a pipeline.
+   PICTURE: a live cluster map in the hero that turns into an on-call incident game.
+   COLOUR and TYPE: control-room steel, black, white, alarm red; Inter Tight + Inter, JetBrains Mono for the shell.
+   LAYOUT: status bar, dominant readout + cluster, then skills, deployments, pipeline, terminal, ticket form. */
+:root{color-scheme:light dark;
+--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#1f2327);--ink:light-dark(#111417,#e9edf0);
+--mute:light-dark(#55606a,#98a3ad);--line:light-dark(#b9c2ca,#2e343a);--red:#e8251a;--term:#0d0f11;--termink:#d8dee3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 28px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+
+/* status bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg);display:flex;gap:16px;align-items:center;padding:10px max(5vw,16px);flex-wrap:wrap}
+.bar .host{font-size:14px;display:flex;gap:8px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
+.bar .dot{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+.bar.alarm .dot{background:var(--red);box-shadow:0 0 0 3px rgba(232,37,26,.35)}
+.bar nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
+.bar nav a{text-decoration:none;font-size:14px;padding:8px 10px;border-radius:4px;white-space:nowrap;flex:none}
+.bar nav a:hover{background:rgba(255,255,255,.12)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.5vw,32px);align-items:stretch}
+.readout{background:var(--panel);border-radius:10px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:18px;border:1px solid var(--line)}
+.readout h1{font-size:clamp(40px,5.4vw,64px);letter-spacing:-.02em}
+.readout .role{font-size:20px;font-weight:600}
+.readout p{margin:0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto}
+.stat{border-top:3px solid var(--ink);padding-top:8px}
+.stat b{display:block;font-family:"Inter Tight";font-size:clamp(22px,2.4vw,30px);white-space:nowrap}
+.stat span{font-size:13px;color:var(--mute)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+
+.cluster{background:var(--term);color:var(--termink);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:440px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.chead .ns{color:#8b969f}
+.sla{display:flex;align-items:center;gap:8px;font-size:13px}
+.slabar{width:120px;height:8px;background:#2a3036;border-radius:4px;overflow:hidden}
+.slabar i{display:block;height:100%;width:100%;background:#e9edf0;transition:width .3s}
+.cluster.low .slabar i{background:var(--red)}
+.pods{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pod{position:relative;background:#171b1f;border:1px solid #2c3338;border-radius:8px;color:inherit;text-align:left;padding:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:84px;transition:transform .15s,border-color .15s,background .15s}
+.pod:hover{border-color:#6c7780;transform:translateY(-2px)}
+.pod .nm{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.pod .st{font-size:12px;color:#8b969f;display:flex;align-items:center;gap:6px}
+.pod .st .dot{background:#e9edf0}
+.pod.bad{background:#2a0f0d;border-color:var(--red);animation:pulse 1s infinite}
+.pod.bad .st{color:#ff8a80}.pod.bad .st .dot{background:var(--red)}
+.pod.fixed{border-color:#e9edf0}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(232,37,26,.25)}}
+.cfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#8b969f}
+.cfoot .btn{background:#e9edf0;color:#0d0f11;border-color:#e9edf0}
+.cfoot .btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.result{font-size:14px;color:#e9edf0}
+
+/* skills */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card h3{font-size:18px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.meter{height:10px;background:var(--bg);border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink);border-radius:5px;width:0;transition:width 1s ease}
+.row small{color:var(--mute);font-size:13px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px dashed var(--mute);border-radius:20px;padding:4px 12px;font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* deployments */
+.deploys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.dep{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.dep .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;white-space:nowrap}
+.badge.building .dot{background:var(--red);animation:pulse 1.2s infinite}
+.dep h3{font-size:22px}
+.dep p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--bg);padding:3px 8px;border-radius:4px}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.stage{padding:0 14px 0 0;position:relative}
+.stage .node{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.stage .node b{width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);background:var(--panel);display:grid;place-items:center;font-size:14px;flex:none;transition:background .3s,color .3s}
+.stage .node::after{content:"";flex:1;height:3px;background:var(--line);background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-size:0 100%;transition:background-size .6s ease}
+.stage:last-child .node::after{display:none}
+.stage.on .node b{background:var(--ink);color:var(--bg)}
+.stage.on .node::after{background-size:100% 100%}
+.stage .lbl{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+.stage h3{font-size:19px;margin:4px 0 6px}
+.stage p{margin:0;font-size:15px;color:var(--mute)}
+.stage .when{font-size:14px;font-weight:600;white-space:nowrap}
+
+/* terminal */
+.term{background:var(--term);color:var(--termink);border-radius:10px;overflow:hidden;font-family:"JetBrains Mono",monospace;font-size:14px}
+.tbar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#1a1e22;color:#8b969f;font-size:13px}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#3a4147}.tbar i:first-child{background:var(--red)}
+.tbar span{margin-left:8px}
+.tout{height:360px;overflow-y:auto;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tout .p{color:#fff;font-weight:600}.tout .r{color:#ff8a80}.tout .m{color:#8b969f}
+.tin{display:flex;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid #23292e}
+.tin label{color:#fff;font-weight:600;white-space:nowrap}
+.tin input{flex:1;background:transparent;border:0;color:#fff;font:16px "JetBrains Mono",monospace;min-height:36px;outline:none}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.quick button{min-height:40px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:0 12px;font-family:"JetBrains Mono",monospace;font-size:13px;cursor:pointer}
+
+/* contact */
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+form{display:flex;flex-direction:column;gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+input.i,textarea{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:10px 12px;font-size:16px}
+textarea{min-height:120px;resize:vertical}
+.links a{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
+.links a span{color:var(--mute);font-weight:400;overflow-wrap:anywhere;text-align:right}
+.ok{font-size:14px;color:var(--mute);min-height:1.5em}
+footer{background:var(--ink);color:var(--bg);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* boot */
+#boot{position:fixed;inset:0;z-index:50;background:var(--term);color:var(--termink);font:14px/1.7 "JetBrains Mono",monospace;padding:max(5vw,20px);cursor:pointer;transition:opacity .4s;overflow:hidden}
+#boot.out{opacity:0;pointer-events:none}
+#boot .ok2{color:#fff;font-weight:600}
+#boot small{position:absolute;bottom:20px;right:24px;color:#8b969f}
+
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.stage:nth-child(2) .node::after{display:none}.ticket{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pods{grid-template-columns:repeat(3,minmax(0,1fr))}.pod{min-height:70px;padding:9px}.pod .st{font-size:11px}.bar nav{width:100%;margin-left:0}.pipe{grid-template-columns:minmax(0,1fr)}.stage .node::after{display:none}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr)}.row small{grid-column:2}.tout{height:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="boot" role="dialog" aria-label="Boot sequence"><div id="bootlog"></div><small>click or press any key to skip</small></div>
+
+<header class="bar" id="bar">
+  <div class="host mono"><span class="dot"></span><span id="status">deepam@prod-cluster · all systems operational</span></div>
+  <nav aria-label="Sections"><a href="#skills">skills</a><a href="#deploys">deployments</a><a href="#pipeline">pipeline</a><a href="#terminal">terminal</a><a href="#contact">contact</a></nav>
+</header>
+
+<main>
+<section class="band"><div class="wrap hero">
+  <div class="readout">
+    <div class="mono" style="font-size:13px;color:var(--mute)">kind: Engineer · namespace: devops</div>
+    <h1 id="name">Deepam</h1>
+    <div class="role">DevOps Engineer · building cloud infrastructure that stays up</div>
+    <p>I keep environments healthy, pipelines green and cloud bills sane at Ditstek Innovations in Mohali, and I run my own product company, DeepCipherX, on the side. Right now I'm going deep on Terraform across AWS and Azure and on AI agents that automate the boring parts of ops.</p>
+    <div class="ctas"><button class="btn red" id="playBtn">Take the on-call shift</button><a class="btn ghost" href="#terminal" style="display:inline-flex;align-items:center;text-decoration:none">Open terminal</a></div>
+    <div class="stats">
+      <div class="stat"><b id="uptime">—</b><span>days in production</span></div>
+      <div class="stat"><b>2</b><span>clouds: AWS, Azure</span></div>
+      <div class="stat"><b id="best">—</b><span>your best on-call SLA</span></div>
+    </div>
+  </div>
+
+  <div class="cluster" id="cluster" aria-live="polite">
+    <div class="chead mono"><span><span class="ns">ctx:</span> portfolio-prod <span class="ns">· ns:</span> deepam</span>
+      <span class="sla"><span id="slaTxt">SLA 100.0%</span><span class="slabar"><i id="slaBar"></i></span></span></div>
+    <div class="pods" id="pods"></div>
+    <div class="cfoot mono"><span id="cmsg">Click a pod to open that section, or start an on-call shift.</span><span class="result" id="cres"></span><button class="btn" id="cbtn">Start on-call</button></div>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Stack</h2>
+  <p class="lead">The tools I run in production, and the ones queued in my roadmap.</p>
+  <div class="grid2" id="skillGrid"></div>
+  <div class="card" style="margin-top:16px"><h3>Roadmap · next to ship</h3><div class="chips" id="roadmap"></div></div>
+</div></section>
+
+<section class="band" id="deploys" style="background:var(--panel)"><div class="wrap">
+  <h2>Deployments</h2>
+  <p class="lead">Things I've built and am building, shown as they'd show up in <span class="mono">kubectl get deploy</span>.</p>
+  <div class="deploys" id="depGrid"></div>
+</div></section>
+
+<section class="band" id="pipeline"><div class="wrap">
+  <h2>Career pipeline</h2>
+  <p class="lead">Every stage passed, and the next job is already queued.</p>
+  <div class="pipe" id="pipe"></div>
+</div></section>
+
+<section class="band" id="terminal" style="background:var(--panel)"><div class="wrap">
+  <h2>Shell access granted</h2>
+  <p class="lead">Poke around. Type <span class="mono">help</span> to see what this box understands.</p>
+  <div class="term" id="term">
+    <div class="tbar"><i></i><i></i><i></i><span>deepam@prod-cluster: ~</span></div>
+    <div class="tout" id="tout" tabindex="0" aria-live="polite"></div>
+    <form class="tin" id="tform"><label for="tinput">$</label><input id="tinput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></form>
+  </div>
+  <div class="quick" id="quick"></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap ticket">
+  <div>
+    <h2>Open a ticket</h2>
+    <p class="lead">Hiring, a project, or a broken pipeline at 2 a.m.? Priority P1 gets a reply within a day.</p>
+    <div class="links" id="links"></div>
+  </div>
+  <form id="cform" class="card">
+    <label class="f">Your name<input class="i" id="cname" required></label>
+    <label class="f">What's the incident?<textarea id="cmsgIn" required placeholder="We need someone to own our AWS infra and CI/CD…"></textarea></label>
+    <button class="btn" type="submit">Create ticket</button>
+    <div class="ok" id="cok"></div>
+  </form>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>© <span id="yr"></span> Deepam · Mohali, India</span><span class="mono">deployed with zero downtime</span></div></footer>
+
+<script>
+{
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const ME={name:'Deepam',since:'2024-04-01',email:'your.email@example.com',
+  github:'https://github.com/your-username',linkedin:'https://www.linkedin.com/in/your-profile'};
+const SKILLS=[
+ {g:'Cloud',items:[['AWS',78,'daily'],['Azure',50,'leveling up']]},
+ {g:'Infrastructure as Code',items:[['Terraform',58,'cert prep'],['Cost & instances',72,'daily']]},
+ {g:'CI/CD',items:[['GitHub Actions',80,'daily'],['Env health checks',75,'daily']]},
+ {g:'Runtime & OS',items:[['Docker',70,'regular'],['Linux / Bash',75,'daily']]}];
+const ROADMAP=['HashiCorp Terraform Associate','Amazon EKS / ECS','Prometheus + Grafana','Ansible','ArgoCD (GitOps)','GitLab CI','AI agents for ops'];
+const DEPLOYS=[
+ {n:'studio-booking',s:'Running',t:'Studio Booking platform',d:'Environment checks, instance management and cloud cost control, working alongside the development team.',tags:['aws','cost-optimization','environments']},
+ {n:'phone-nvr',s:'Building',t:'Phone as a CCTV recorder',d:'A DeepCipherX product that turns a spare phone into 1.5–2 years of storage for a home Wi-Fi camera whose SD card holds about 2 days. Simple enough for non-technical users, and runs on old phones without the Play Store.',tags:['android','storage','deepcipherx']},
+ {n:'ops-agent',s:'Building',t:'Agentic AI for DevOps',d:'AI agents that plan and apply Terraform across AWS and Azure, so routine infrastructure changes run themselves.',tags:['terraform','aws','azure','ai-agents']}];
+const PIPE=[
+ {l:'stage: build',t:'B.Tech, CSE',w:'in progress',d:'Studying computer science alongside a full-time job.'},
+ {l:'stage: deploy',t:'DevOps Engineer, Ditstek Innovations',w:'Apr 2024 – now',d:'Environments, CI/CD and cloud cost for client projects.'},
+ {l:'stage: scale',t:'Founder, DeepCipherX',w:'ongoing',d:'Building products including Orbit and a CCTV storage app.'},
+ {l:'stage: next',t:'Terraform Associate',w:'queued',d:'Certifying the IaC work I already do.'}];
+const PODS=[['skills','skills'],['deploys','deploy'],['pipeline','career'],['terminal','shell'],['contact','ingress'],['oncall','oncall'],
+ ['ditstek','api'],['deepcipherx','orbit'],['terraform','iac'],['aws','node-a'],['azure','node-b'],['gh-actions','ci']];
+/* ================================== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store=null;try{store=window.localStorage;store.getItem('x')}catch(e){store=null}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* boot */
+const boot=$('#boot'),bl=$('#bootlog');
+const BOOT=['[    0.001] booting portfolio kernel 6.12-deepam','[    0.084] mounting /skills ............ <span class="ok2">ok</span>','[    0.131] pulling image deepam/devops:latest <span class="ok2">ok</span>','[    0.207] terraform apply -auto-approve <span class="ok2">3 added</span>','[    0.266] kube-scheduler: 12 pods scheduled <span class="ok2">ok</span>','[    0.318] health checks passing. welcome.'];
+let booted=false;const endBoot=()=>{if(booted)return;booted=true;boot.classList.add('out');setTimeout(()=>boot.remove(),450);try{sessionStorage.setItem('booted','1')}catch(e){}};
+let seen=false;try{seen=sessionStorage.getItem('booted')==='1'}catch(e){}
+if(reduce||seen){boot.remove();booted=true}else{
+  BOOT.forEach((l,i)=>setTimeout(()=>{if(!booted)bl.insertAdjacentHTML('beforeend',l+'<br>')},i*190));
+  setTimeout(endBoot,BOOT.length*190+500);boot.addEventListener('click',endBoot);addEventListener('keydown',endBoot,{once:true})}
+
+/* uptime + best */
+const days=Math.max(0,Math.floor((Date.now()-new Date(ME.since))/864e5));
+$('#uptime').textContent=days.toLocaleString();
+const showBest=()=>{const b=store&&store.getItem('bestSla');$('#best').textContent=b?b+'%':'—'};showBest();
+$('#yr').textContent=new Date().getFullYear();
+
+/* skills */
+$('#skillGrid').innerHTML=SKILLS.map(g=>`<div class="card"><h3>${esc(g.g)}</h3>${g.items.map(([n,v,l])=>`<div class="row"><span>${esc(n)}</span><div class="meter"><i data-w="${v}"></i></div><small>${esc(l)}</small></div>`).join('')}</div>`).join('');
+$('#roadmap').innerHTML=ROADMAP.map(r=>`<span class="chip">${esc(r)}</span>`).join('');
+$('#depGrid').innerHTML=DEPLOYS.map(d=>`<article class="dep"><div class="top mono"><span>deploy/${esc(d.n)}</span><span class="badge ${d.s==='Building'?'building':''}"><span class="dot"></span>${esc(d.s)}</span></div><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p><div class="tags">${d.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
+$('#pipe').innerHTML=PIPE.map((p,i)=>`<div class="stage"><div class="node"><b>${i<3?'✓':'…'}</b></div><div class="lbl">${esc(p.l)}</div><h3>${esc(p.t)}</h3><div class="when">${esc(p.w)}</div><p>${esc(p.d)}</p></div>`).join('');
+$('#links').innerHTML=[['Email',ME.email,'mailto:'+ME.email],['GitHub',ME.github.replace('https://',''),ME.github],['LinkedIn',ME.linkedin.replace('https://www.',''),ME.linkedin]].map(([a,b,h])=>`<a href="${esc(h)}">${a}<span>${esc(b)}</span></a>`).join('');
+
+/* reveal: meters fill, pipeline runs */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  if(e.target.id==='skills')e.target.querySelectorAll('.meter i').forEach(m=>m.style.width=m.dataset.w+'%');
+  if(e.target.id==='pipeline')[...e.target.querySelectorAll('.stage')].forEach((s,i)=>{if(i<3)setTimeout(()=>s.classList.add('on'),reduce?0:i*500)});
+  io.unobserve(e.target)}),{threshold:.25});
+io.observe($('#skills'));io.observe($('#pipeline'));
+
+/* cluster + on-call game */
+const podsEl=$('#pods'),cl=$('#cluster'),bar=$('#bar');
+const FAULTS=['CrashLoopBackOff','OOMKilled','503 spike','Disk 95%','ImagePullBackOff','Latency 4s'];
+const sfx=()=>Math.random().toString(16).slice(2,5);
+let game=null;
+const renderPods=()=>{podsEl.innerHTML=PODS.map(([id,nm],i)=>{const bad=game&&game.bad[i];
+  return `<button class="pod${bad?' bad':''}" data-i="${i}" aria-label="${bad?'Fix '+esc(nm)+': '+esc(bad):'Open '+esc(id)}"><span class="nm">${esc(nm)}-${game?game.ids[i]:'0'}</span><span class="st"><span class="dot"></span>${bad?esc(bad):(game?'Running':esc(id))}</span></button>`}).join('')};
+renderPods();
+const setSla=v=>{$('#slaTxt').textContent='SLA '+v.toFixed(1)+'%';$('#slaBar').style.width=Math.max(0,(v-90)*10)+'%';cl.classList.toggle('low',v<97)};
+const startGame=()=>{if(game)return;
+  game={t:45,sla:100,fixed:0,bad:{},ids:PODS.map(sfx),tick:0};
+  $('#cbtn').textContent='End shift';$('#cbtn').classList.add('red');$('#cres').textContent='';
+  $('#cmsg').textContent='Pager is live. Click failing pods to restart them. 45s left';
+  renderPods();setSla(100);
+  game.timer=setInterval(()=>{const g=game;g.tick++;
+    const healthy=PODS.map((_,i)=>i).filter(i=>!g.bad[i]);
+    const spawn=1+(g.tick>15?1:0)+(g.tick>30&&Math.random()<.5?1:0);
+    for(let k=0;k<spawn&&healthy.length;k++){const i=healthy.splice(Math.floor(Math.random()*healthy.length),1)[0];g.bad[i]=FAULTS[Math.floor(Math.random()*FAULTS.length)]}
+    const n=Object.keys(g.bad).length;g.sla=Math.max(90,g.sla-n*.12);g.t--;
+    setSla(g.sla);renderPods();bar.classList.add('alarm');
+    $('#status').textContent=`deepam@prod-cluster · ${n} incident${n===1?'':'s'} open`;
+    $('#cmsg').textContent=`Resolved ${g.fixed} · ${g.t}s left`;
+    if(g.t<=0||g.sla<=90)endGame()},1000)};
+const endGame=()=>{if(!game)return;clearInterval(game.timer);const g=game;game=null;
+  const sla=g.sla.toFixed(1);
+  const grade=g.sla>=99?'Promoted to SRE lead.':g.sla>=97?'Solid shift. Postmortem is short.':g.sla>=94?'Survived. Coffee earned.':'Outage. Blameless postmortem at 9.';
+  $('#cres').textContent=`SLA ${sla}% · ${g.fixed} fixed · ${grade}`;
+  $('#cmsg').textContent='Shift over.';$('#cbtn').textContent='Play again';$('#cbtn').classList.remove('red');
+  if(store){try{const b=parseFloat(store.getItem('bestSla')||'0');if(g.sla>b)store.setItem('bestSla',sla)}catch(e){}}showBest();
+  bar.classList.remove('alarm');$('#status').textContent='deepam@prod-cluster · all systems operational';
+  renderPods();setSla(100)};
+podsEl.addEventListener('click',e=>{const b=e.target.closest('.pod');if(!b)return;const i=+b.dataset.i;
+  if(game){if(game.bad[i]){delete game.bad[i];game.fixed++;game.ids[i]=sfx();renderPods();const f=podsEl.querySelector(`[data-i="${i}"]`);f.classList.add('fixed');f.focus();$('#cmsg').textContent=`Resolved ${game.fixed} · ${game.t}s left`}return}
+  const id=PODS[i][0];if(id==='oncall')return startGame();
+  const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth'});
+  else{location.hash='terminal';run(id==='ditstek'?'experience':id==='deepcipherx'?'cat deepcipherx.txt':id==='terraform'?'terraform plan':id==='aws'||id==='azure'?'skills':'cat pipeline.yml')}});
+$('#cbtn').addEventListener('click',()=>game?endGame():startGame());
+$('#playBtn').addEventListener('click',()=>{cl.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});startGame()});
+
+/* terminal */
+const out=$('#tout'),inp=$('#tinput');const hist=[];let hp=0;
+const print=(h,c)=>{const d=document.createElement('div');if(c)d.className=c;d.innerHTML=h;out.appendChild(d);out.scrollTop=out.scrollHeight};
+const pad=(s,n)=>String(s).padEnd(n);
+const CMDS={
+ help:()=>`available commands:
+  whoami            who runs this cluster
+  skills            installed tooling
+  projects          kubectl get deploy
+  experience        career pipeline
+  kubectl get pods  what's running here
+  terraform plan    preview a change
+  cat pipeline.yml  how I ship
+  cat deepcipherx.txt
+  contact           open a ticket
+  oncall            start the incident game
+  sudo hire-deepam  you know you want to
+  uptime · date · history · clear`,
+ whoami:()=>`Deepam, DevOps Engineer at Ditstek Innovations (Mohali, India) since Apr 2024.
+Founder of DeepCipherX. B.Tech CSE in progress.
+Focus: AWS, Azure, Terraform, GitHub Actions, cloud cost, and AI agents for ops.`,
+ skills:()=>SKILLS.map(g=>g.g+'\n'+g.items.map(([n,,l])=>'  '+pad(n,20)+l).join('\n')).join('\n')+'\nroadmap\n  '+ROADMAP.join(', '),
+ projects:()=>pad('NAME',16)+pad('STATUS',11)+'DESCRIPTION\n'+DEPLOYS.map(d=>pad(d.n,16)+pad(d.s,11)+d.t).join('\n'),
+ experience:()=>PIPE.map((p,i)=>`${i<3?'[✓]':'[ ]'} ${p.t} (${p.w})`).join('\n'),
+ 'kubectl get pods':()=>pad('NAME',22)+pad('READY',7)+pad('STATUS',10)+'RESTARTS\n'+PODS.map(([,n])=>pad(n+'-'+sfx(),22)+pad('1/1',7)+pad('Running',10)+Math.floor(Math.random()*3)).join('\n'),
+ 'terraform plan':()=>`Terraform will perform the following actions:
+
+  # aws_team.yours will be updated in-place
+  ~ resource "aws_team" "yours" {
+      + engineer       = "deepam"
+      + ci_cd          = "green"
+      + cloud_bill     = "lower"
+      ~ on_call_stress = "high" -> "low"
+    }
+
+Plan: 1 to add, 1 to change, 0 to destroy.
+Run "sudo hire-deepam" to apply.`,
+ 'cat pipeline.yml':()=>`name: ship-it
+on: [push]
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    steps:
+      - run: understand-the-problem
+      - run: terraform plan && review
+      - run: automate-the-boring-part
+      - run: deploy --zero-downtime
+      - run: watch-the-cost-dashboard`,
+ 'cat deepcipherx.txt':()=>`DeepCipherX: my own product company.
+Products: Orbit, and a phone-based long-term recorder for home CCTV cameras.`,
+ contact:()=>{setTimeout(()=>$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'}),300);return 'email: '+ME.email+'\nopening ticket form…'},
+ oncall:()=>{setTimeout(()=>$('#playBtn').click(),300);return 'paging you in. good luck.'},
+ 'sudo hire-deepam':()=>{setTimeout(()=>{$('#contact').scrollIntoView({behavior:reduce?'auto':'smooth'});$('#cname').focus({preventScroll:true})},700);return '[sudo] password for recruiter: ********\nApply complete! Resources: 1 engineer added.\nredirecting to ticket form…'},
+ uptime:()=>`up ${days} days in production, load average: caffeine 0.92`,
+ date:()=>new Date().toString(),
+ history:()=>hist.map((h,i)=>`${pad(i+1,4)}${h}`).join('\n')||'(empty)',
+ ls:()=>'about.txt  pipeline.yml  deepcipherx.txt  skills/  projects/',
+ 'cat about.txt':()=>CMDS.whoami(),
+ sudo:()=>'usage: sudo hire-deepam',
+ exit:()=>'there is no escape from on-call.'};
+const run=raw=>{const c=raw.trim().replace(/\s+/g,' ');if(!c)return;hist.push(c);hp=hist.length;
+  print('<span class="p">$</span> '+esc(c));
+  if(c==='clear'){out.innerHTML='';return}
+  const k=c.toLowerCase();
+  if(/^rm\s+-rf/.test(k))return print('rm: permission denied. protected by RBAC and backups. nice try.','r');
+  if(/^kubectl delete/.test(k))return print('Error: admission webhook denied the request: not on my watch.','r');
+  const f=CMDS[k]||(k==='cd skills'||k==='ls skills'?CMDS.skills:k==='ls projects'||k==='kubectl get deploy'?CMDS.projects:null);
+  if(f)print(esc(f()));else print(esc(c.split(' ')[0])+': command not found. try "help"','r')};
+$('#tform').addEventListener('submit',e=>{e.preventDefault();run(inp.value);inp.value=''});
+inp.addEventListener('keydown',e=>{
+  if(e.key==='ArrowUp'&&hp>0){hp--;inp.value=hist[hp];e.preventDefault()}
+  else if(e.key==='ArrowDown'){hp=Math.min(hist.length,hp+1);inp.value=hist[hp]||'';e.preventDefault()}
+  else if(e.key==='Tab'){const m=Object.keys(CMDS).concat('clear').filter(x=>x.startsWith(inp.value.toLowerCase()));if(inp.value&&m.length){e.preventDefault();if(m.length===1)inp.value=m[0];else print(m.join('   '),'m')}}});
+$('#term').addEventListener('click',e=>{if(!window.getSelection().toString())inp.focus({preventScroll:true})});
+print('Welcome to deepam@prod-cluster (Ubuntu 24.04 LTS)\nType "help" to list commands. Tab completes, arrows walk history.','m');
+const QUICK=['whoami','skills','projects','kubectl get pods','terraform plan','sudo hire-deepam'];
+$('#quick').innerHTML=QUICK.map(q=>`<button type="button">${esc(q)}</button>`).join('');
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.textContent)});
+
+/* ticket */
+$('#cform').addEventListener('submit',e=>{e.preventDefault();
+  const n=$('#cname').value.trim(),m=$('#cmsgIn').value.trim();
+  const id='INC-'+Math.floor(1000+Math.random()*9000);
+  const body=`Ticket ${id} from ${n}\n\n${m}`;
+  const ok=$('#cok');ok.textContent='';
+  const a=document.createElement('a');a.href=`mailto:${ME.email}?subject=${encodeURIComponent(id+' from '+n)}&body=${encodeURIComponent(m)}`;a.textContent='Send via email';
+  const cp=document.createElement('button');cp.type='button';cp.className='btn ghost';cp.style.marginLeft='8px';cp.textContent='Copy message';
+  cp.onclick=()=>navigator.clipboard.writeText(body).then(()=>cp.textContent='Copied',()=>cp.textContent='Copy failed');
+  ok.append(`${id} created. Send it to ${ME.email}: `,a,cp)});
+}
+</script>
+</body>
+</html>

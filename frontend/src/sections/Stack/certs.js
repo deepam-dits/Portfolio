@@ -1,0 +1,4 @@
+import { $, esc } from '../../lib/helpers.js';
+import { CERTS } from '../../config/site-data.js';
+
+$('#certs').innerHTML=CERTS.map(([n,o,y,u],i)=>`<div class="cert"><span class="bd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><div><h4>${esc(n)}</h4><small>${esc(o)} · ${esc(y)}</small></div><button type="button" class="cdl" data-ci="${i}" aria-label="View ${esc(n)} certificate" title="View certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>`).join('');

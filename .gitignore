@@ -1,0 +1,37 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+
+# data and logs (may hold visitors' emails / phone numbers)
+*.db
+*.sqlite*
+data/
+*.log
+logs/
+
+# frontend
+node_modules/
+dist/
+build/
+.vite/
+
+# backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

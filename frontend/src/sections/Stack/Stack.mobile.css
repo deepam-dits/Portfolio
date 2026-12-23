@@ -1,0 +1,4 @@
+@media(max-width:600px){
+ .sk{grid-template-columns:minmax(0,7em) minmax(0,1fr)}
+ .sk small{grid-column:1/-1;text-align:left;margin-top:-6px}
+}

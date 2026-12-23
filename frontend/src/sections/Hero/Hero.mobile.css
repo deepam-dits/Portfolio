@@ -1,0 +1,12 @@
+@media(max-width:600px){.rlbl span{font-size:3.6cqw;transform:translate(-50%,-50%) scale(.43);text-shadow:5px 5px 0 #0b0a12;will-change:transform;backface-visibility:hidden}.rlbl.rlbl.day span{padding:1.16cqw 1.86cqw;border-radius:.93cqw;text-shadow:none}}
+@media(max-width:600px){
+ .tiles{grid-template-columns:minmax(0,1fr)}
+ .bn{width:52px;font-size:10px}
+ .gmsg{text-align:left}
+}
+@media(max-width:600px){
+ .role{white-space:normal;line-height:1.5;min-height:3em;font-size:13px}
+}
+@media(max-width:600px){
+ .gmsg{line-height:1.5;min-height:3em}
+}

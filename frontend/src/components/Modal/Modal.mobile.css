@@ -1,0 +1,4 @@
+@media(max-width:600px){
+ .mb .row{grid-template-columns:minmax(0,7em) auto}
+ .mb .row small{grid-column:1/-1}
+}

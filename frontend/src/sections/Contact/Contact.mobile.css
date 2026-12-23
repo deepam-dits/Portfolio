@@ -1,0 +1,9 @@
+@media(max-width:600px){
+ #cform .frow,#cform .frow:first-child{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .sbw{max-width:none}
+}
+@media(max-width:600px){
+ .res{min-height:2.9em}
+}

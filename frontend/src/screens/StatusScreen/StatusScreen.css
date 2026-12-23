@@ -1,0 +1,18 @@
+/* ---------- maintenance (M2) · reload loader (L5) · 404 (N5) ---------- */
+html.xs-lock,html.xs-lock body{overflow:hidden}
+.xs{position:fixed;inset:0;z-index:99;background:#0a0910;color:#f2f0fa;font-family:Inter,system-ui,sans-serif;display:grid;place-items:center;padding:28px;overflow:auto;transition:opacity .45s}
+.xs[hidden]{display:none!important}
+.xs.out{opacity:0;pointer-events:none}
+.xs .xm{font-family:"JetBrains Mono",monospace}
+.xs .xpill{display:inline-flex;align-items:center;gap:10px;font:500 13px "JetBrains Mono",monospace;color:#aaa4c8;padding:8px 14px;border:1px solid #2f2a45;border-radius:999px;background:rgba(27,24,40,.6)}
+.xs .xdot{width:8px;height:8px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 3px rgba(255,210,63,.15);animation:xsbl 1.2s ease-in-out infinite;flex:none}
+.xs .xdot.r{background:#ff8a7a;box-shadow:0 0 0 3px rgba(255,138,122,.15)}
+@keyframes xsbl{50%{opacity:.35}}
+.xs .xbig{font:800 clamp(28px,4vw,40px)/1.05 "Inter Tight",Inter,sans-serif;margin:18px 0 10px;letter-spacing:-.01em}
+.xs .xsub{color:#aaa4c8;font-size:16px;max-width:560px;line-height:1.55;margin:0 auto}
+.xs .xy{color:#ffd23f}
+.xs .xok{color:#7cf29a}
+.xs .xmu{color:#aaa4c8}
+.xs .xd{color:#6f6990}
+.xs .xr{color:#ff8a7a}
+@media(prefers-reduced-motion:reduce){.xs *{animation:none!important;transition:none!important}}

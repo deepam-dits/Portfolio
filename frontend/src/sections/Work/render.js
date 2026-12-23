@@ -1,0 +1,4 @@
+import { $, esc } from '../../lib/helpers.js';
+import { WORK } from '../../config/site-data.js';
+
+$('#workGrid').innerHTML=WORK.map((w,k)=>`<article class="case${k===0||k===WORK.length-1?' feat':''}"><div class="bar"><span>deploy/${esc(w.n.toLowerCase().replace(/\s+/g,'-'))}</span><span class="badge ${w.s==='bld'?'b':''}"><i></i>${w.s==='bld'?'Building':'Running'}</span></div><div class="bd"><div style="display:flex;flex-direction:column;gap:14px"><div class="hd"><span class="pi" style="background:${w.c}22;color:${w.c}">${w.i}</span><div><h3>${esc(w.n)}</h3><div class="rl">${esc(w.r)}</div></div></div><div><div class="lbl">GOAL</div><div class="goal">${esc(w.goal)}</div></div></div><div><div class="lbl" style="margin-bottom:8px">WHAT I DO</div><ul class="did">${w.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div><div class="tags">${w.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('');

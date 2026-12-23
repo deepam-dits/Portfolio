@@ -1,0 +1,11 @@
+@media(max-width:600px){
+ .skt{padding:14px 14px}
+ .skt table{min-width:0}
+ .skt th:nth-child(2),.skt td:nth-child(2){display:none}
+ .skt th,.skt td{padding-right:12px}
+ .skt .lv{letter-spacing:1px}
+ .skt .lv .lvt{margin-left:8px;font-size:11px;padding:2px 8px}
+}
+@media(max-width:380px){
+ .skt .lv .lvt{display:none}
+}
