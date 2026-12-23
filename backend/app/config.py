@@ -60,6 +60,10 @@ class Settings:
     # spam protection
     rate_limit_count: int = field(default_factory=lambda: _int("RATE_LIMIT_COUNT", 3))
     rate_limit_window: int = field(default_factory=lambda: _int("RATE_LIMIT_WINDOW_SECONDS", 600))
+    # refuse tickets whose email domain can't receive mail (DNS lookup), e.g. typos like gmial.con
+    check_email_domain: bool = field(default_factory=lambda: _bool("CHECK_EMAIL_DOMAIN", True))
+    # also ask that domain's mail server whether the mailbox exists (port 25, nothing is sent)
+    check_email_mailbox: bool = field(default_factory=lambda: _bool("CHECK_EMAIL_MAILBOX", True))
 
     # only needed when the frontend runs on another origin (e.g. Vite dev server without proxy)
     cors_origins: list[str] = field(default_factory=lambda: _list("CORS_ORIGINS"))

@@ -36,3 +36,4 @@ class TicketOut(BaseModel):
     ok: bool
     ticket_id: str | None = None
     detail: str | None = None
+    field: str | None = None  # which form field caused the error, e.g. "email"

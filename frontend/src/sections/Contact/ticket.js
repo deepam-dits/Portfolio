@@ -43,12 +43,17 @@ $('#cphone').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'
 $('#cform').addEventListener('submit',async e=>{e.preventDefault();
   const f=e.target,n=$('#cname').value.trim(),em=$('#cmail').value.trim(),ph=$('#ccode').value+' '+$('#cphone').value.trim(),p=$('#cpri').value,m=$('#cmsg').value.trim();
   const sb=$('#csub'),st=$('#csubT'),r=$('#cres');r.textContent='';r.className='res';sb.className='sb';void sb.offsetWidth;sb.classList.add('go');const wt=setTimeout(()=>sb.classList.add('wait'),reduce?0:650);
-  const t0=Date.now();let ok=false;
+  const t0=Date.now();let ok=false,fail=null;
   try{
     const res=await sendTicket({name:n,email:em,phone:ph,priority:p,message:m,website:($('#cweb')||{}).value||''});
-    ok=res.ok&&res.body.ok===true}catch(_){}
+    ok=res.ok&&res.body.ok===true;if(!ok)fail=res.body}catch(_){}
   await new Promise(z=>setTimeout(z,Math.max(0,(reduce?100:1500)-(Date.now()-t0))));
   clearTimeout(wt);sb.classList.remove('wait');
   if(ok){f.classList.add('sent');sb.classList.add('done');st.textContent='Ticket sent';r.classList.add('ok');r.textContent=`Thanks ${n.split(/\s+/)[0]}, ticket received. I'll reply at ${em}.`;f.reset();['hMail','hPhone'].forEach(h=>$('#'+h).textContent='');$$('#cform .err').forEach(x=>x.classList.remove('err'));$('#ccv').textContent='IN +91';[...$('#ccl').children].forEach((x,k)=>x.setAttribute('aria-selected',k===0));$('#ddv').textContent=$('#cpri').value=$('#ddl').children[0].textContent;[...$('#ddl').children].forEach((x,k)=>x.setAttribute('aria-selected',k===0))}
-  else{sb.classList.remove('go');void sb.offsetWidth;sb.classList.add('bad');st.textContent='Couldn\'t send'}
+  else{sb.classList.remove('go');void sb.offsetWidth;sb.classList.add('bad');st.textContent='Couldn\'t send';
+    // always say why under the button (bad address, too many attempts, mail trouble, no connection)
+    const why=fail&&typeof fail.detail==='string'?fail.detail:fail?'Couldn\'t send the ticket. Please try again in a moment.':'Couldn\'t reach the server. Check your connection and try again.';
+    r.classList.add('err');r.textContent=why;
+    // the server refused the email address itself: also mark that field
+    if(fail&&fail.field==='email'){const el=$('#cmail');el.classList.add('err');$('#hMail').textContent=why;el.classList.remove('jig');void el.offsetWidth;el.classList.add('jig');el.focus({preventScroll:true})}}
   setTimeout(()=>{sb.className='sb';st.textContent='Create ticket'},ok?4000:1600)});

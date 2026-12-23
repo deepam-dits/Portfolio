@@ -17,10 +17,11 @@ async function request(path, options = {}, timeoutMs = 8000) {
 /** { maintenance: bool, back_by: "HH:MM" | null } */
 export const getStatus = () => request('/status', {}, 1500);
 
-/** Sends a contact ticket. Returns { ok, body: { ok, ticket_id, detail } } */
+/** Sends a contact ticket. Returns { ok, body: { ok, ticket_id, detail, field } }
+ *  20 s: the backend checks the email address (DNS + mail server) before sending. */
 export const sendTicket = (ticket) =>
   request('/contact', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify(ticket),
-  });
+  }, 20000);

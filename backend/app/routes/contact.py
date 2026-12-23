@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from app.config import Settings, get_settings
 from app.models.ticket import TicketIn, TicketOut
 from app.services.email import EmailNotConfigured, send_ticket
+from app.services.email_check import email_problem
 from app.services.rate_limit import RateLimiter
 
 router = APIRouter()
@@ -24,9 +25,11 @@ def limiter(s: Settings = Depends(get_settings)) -> RateLimiter:
 
 
 def client_ip(request: Request) -> str:
-    # behind nginx the real visitor address is in X-Forwarded-For
-    fwd = request.headers.get("x-forwarded-for", "")
-    return fwd.split(",")[0].strip() or (request.client.host if request.client else "unknown")
+    # nginx sets X-Real-IP to the address that actually connected and overwrites any value the
+    # visitor sends. X-Forwarded-For isn't used: its first entry is whatever the visitor typed,
+    # so a fake value there would give every request a fresh rate limit.
+    real = request.headers.get("x-real-ip", "").strip()
+    return real or (request.client.host if request.client else "unknown")
 
 
 def new_ticket_id() -> str:
@@ -40,7 +43,11 @@ def contact(ticket: TicketIn, request: Request, s: Settings = Depends(get_settin
         log.info("honeypot triggered, ticket dropped")
         return TicketOut(ok=True, ticket_id=new_ticket_id())
     if not rl.allow(client_ip(request)):
-        return JSONResponse(status_code=429, content={"ok": False, "detail": "Too many tickets, try again in a few minutes."})
+        return JSONResponse(status_code=429, content={"ok": False, "detail": "Too many attempts. Please try again in a few minutes."})
+    if s.check_email_domain:
+        problem = email_problem(str(ticket.email), s.smtp_user, check_mailbox=s.check_email_mailbox)
+        if problem:  # nothing is sent; the form marks the email field
+            return JSONResponse(status_code=422, content={"ok": False, "field": "email", "detail": problem})
 
     ticket_id = new_ticket_id()
     try:
