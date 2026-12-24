@@ -66,9 +66,10 @@ $('#playGo').addEventListener('click',e=>{e.stopPropagation();start()});
 $('#playBtn').addEventListener('click',()=>{$('#game').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});start()});
 // yellow glow on the game card while the visitor plays (look in Hero.css, .game.playing): on after a click, tap or
 // keyboard focus inside the card, on the hero Play button or in a rack popup; off after one anywhere else.
-// Listens in the capture phase so no other handler can stop it.
+// Uses pointerup, not pointerdown: a finger that scrolls the page on a phone or tablet ends in pointercancel, so
+// swiping past the card doesn't light it. Listens in the capture phase so no other handler can stop it.
 {const g=$('#game'),set=e=>g.classList.toggle('playing',!!e.target.closest?.('#game,#modal,#playBtn'));
- document.addEventListener('pointerdown',set,true);document.addEventListener('focusin',set)}
+ document.addEventListener('pointerup',set,true);document.addEventListener('focusin',set)}
 scr.addEventListener('click',e=>{if(!started){start();return}const r=cv.getBoundingClientRect(),ix=(e.clientX-r.left)/r.width*320;
   const i=R.findIndex(r=>ix>=r.x-4&&ix<=r.x+r.w+4);
   if(i>=0){target=R[i].x+R[i].w/2-12;auto=i;if(Math.abs(target-px)<1.5){target=null;auto=-1;openRack(i)}}else{target=clamp(ix-12,4,292);auto=-1}});
