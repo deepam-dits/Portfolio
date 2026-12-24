@@ -13,12 +13,18 @@
 .stat b{display:block;font-family:"Inter Tight";font-size:clamp(24px,2.6vw,32px);white-space:nowrap}
 .stat span{font-size:13px;color:var(--mute)}
 .game{background:#0b0a12;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-/* game card, every screen (desktop, tablet, phone), no hover look:
-   .playing = yellow glow like the certificate cards (.cert:hover) while the visitor plays: serverRoom.js adds it
-   on a click or tap inside the card and removes it on one outside. Keeps the card's own drop shadow.
-   .game.en keeps the intro fade-in (same values as .en in styles/effects.css) and adds the glow's fade. */
+/* game card looks. Both keep the card's own drop shadow.
+   .game.en keeps the intro fade-in (same values as .en in styles/effects.css) and adds the fade between looks. */
 .game{transition:border-color .25s,box-shadow .25s}
 .game.en{transition:opacity .8s ease calc(var(--i)*110ms),transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--i)*110ms),border-color .25s,box-shadow .25s}
+/* hover = same look as the ticket card (#cform:hover), desktop/laptop with a real cursor only, never phones or
+   tablets (the rest of the site treats (hover:none) or 1000px and below as phone/tablet). */
+@media (hover:hover) and (pointer:fine) and (min-width:1001px){
+ .game:hover{border-color:#4a4370;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,210,63,.08)}
+}
+/* .playing = yellow glow like the certificate cards (.cert:hover), every screen: serverRoom.js adds it when one of
+   the card's buttons is pressed and removes it on a click or tap outside the card. Comes after the hover rule so
+   it wins over it. */
 .game.playing{border-color:rgba(255,210,63,.55);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,210,63,.12),0 0 26px rgba(255,210,63,.14)}
 .ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 4px 10px;font-family:"JetBrains Mono";font-size:12px;color:var(--mute);flex-wrap:wrap}
 .ghead b{color:var(--yel);font-weight:600}
@@ -37,7 +43,7 @@
 .rlbl.day span.near{color:#7a5200}
 .rlbl.day span.hint{color:#b8200f}
 .bub{position:absolute;top:58%;transform:translate(-50%,-100%);background:var(--yel);color:#14121f;font-family:"Press Start 2P";font-size:clamp(7px,.85vw,10px);padding:5px 7px;white-space:nowrap;pointer-events:none}
-.play{position:absolute;inset:0;background:rgba(11,10,18,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:12px}
+.play{position:absolute;inset:0;cursor:default;background:rgba(11,10,18,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:12px}
 .play button{font-family:"Press Start 2P";font-size:clamp(10px,1.2vw,13px);background:var(--yel);color:#14121f;border:0;padding:14px 18px;cursor:pointer;box-shadow:4px 4px 0 #000}
 .play span{font-family:"Press Start 2P";font-size:clamp(7px,.8vw,9px);color:#c9c4e4;line-height:2}
 .gctl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}

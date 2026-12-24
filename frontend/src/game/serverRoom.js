@@ -64,13 +64,20 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt,now
 new IntersectionObserver(es=>{inView=es[0].isIntersecting},{threshold:.1}).observe(scr);
 $('#playGo').addEventListener('click',e=>{e.stopPropagation();start()});
 $('#playBtn').addEventListener('click',()=>{$('#game').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});start()});
-// yellow glow on the game card while the visitor plays (look in Hero.css, .game.playing): on after a click, tap or
-// keyboard focus inside the card, on the hero Play button or in a rack popup; off after one anywhere else.
-// Uses pointerup, not pointerdown: a finger that scrolls the page on a phone or tablet ends in pointercancel, so
-// swiping past the card doesn't light it. Listens in the capture phase so no other handler can stop it.
-{const g=$('#game'),set=e=>g.classList.toggle('playing',!!e.target.closest?.('#game,#modal,#playBtn'));
- document.addEventListener('pointerup',set,true);document.addEventListener('focusin',set)}
-scr.addEventListener('click',e=>{if(!started){start();return}const r=cv.getBoundingClientRect(),ix=(e.clientX-r.left)/r.width*320;
+// yellow glow on the game card (look in Hero.css, .game.playing), every screen: on only after a press of one of the
+// card's buttons (Lights on/off, PLAY, ◀, ▶, E); off after a click or tap outside the card and its rack popup.
+// Clicks anywhere else inside them (the game screen, the header) leave it as it is.
+// The buttons count on click, so a keyboard press of a focused one counts too. The pad buttons also count the moment
+// they're pressed, as ◀ and ▶ are held down to walk (they can't scroll the page: touch-action:none in Hero.css).
+// Off uses pointerup, not pointerdown: a finger scrolling the page on a phone or tablet ends in pointercancel, so a
+// swipe isn't a tap outside. Not focus: closing a rack popup gives focus back to whatever had it, maybe outside.
+// All in the capture phase, so no other handler can stop them.
+{const g=$('#game'),lit=s=>e=>{if(e.target.closest?.(s))g.classList.add('playing')};
+ document.addEventListener('click',lit('#lightBtn,#playGo,.pad button'),true);
+ document.addEventListener('pointerdown',lit('.pad button'),true);
+ document.addEventListener('pointerup',e=>{if(!e.target.closest?.('#game,#modal'))g.classList.remove('playing')},true)}
+// before the game starts, a click or tap on the screen around the PLAY button does nothing: only the button starts it
+scr.addEventListener('click',e=>{if(!started)return;const r=cv.getBoundingClientRect(),ix=(e.clientX-r.left)/r.width*320;
   const i=R.findIndex(r=>ix>=r.x-4&&ix<=r.x+r.w+4);
   if(i>=0){target=R[i].x+R[i].w/2-12;auto=i;if(Math.abs(target-px)<1.5){target=null;auto=-1;openRack(i)}}else{target=clamp(ix-12,4,292);auto=-1}});
 const interact=()=>{if(!started)return start();if(near>=0)openRack(near);else gmsg('Walk up to a rack first.')};
