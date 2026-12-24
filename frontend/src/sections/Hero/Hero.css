@@ -13,13 +13,16 @@
 .stat b{display:block;font-family:"Inter Tight";font-size:clamp(24px,2.6vw,32px);white-space:nowrap}
 .stat span{font-size:13px;color:var(--mute)}
 .game{background:#0b0a12;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-/* game card hover, same look as the ticket card (#cform:hover): desktop/laptop with a real cursor only,
-   never phones or tablets. Keeps the card's own drop shadow and adds the ticket card's border and ring.
-   .game.en keeps the intro fade-in (same values as .en in styles/effects.css) and adds the hover fade. */
+/* game card, desktop/laptop with a real cursor only (never phones or tablets):
+   hover = same look as the ticket card (#cform:hover); .playing = yellow glow like the certificate cards
+   (.cert:hover) while the visitor plays: serverRoom.js adds it on a click inside the card and removes it on a
+   click outside. Both keep the card's own drop shadow; .playing comes last so it wins over hover.
+   .game.en keeps the intro fade-in (same values as .en in styles/effects.css) and adds the fade between looks. */
 @media (hover:hover) and (pointer:fine) and (min-width:1001px){
  .game{transition:border-color .25s,box-shadow .25s}
  .game.en{transition:opacity .8s ease calc(var(--i)*110ms),transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--i)*110ms),border-color .25s,box-shadow .25s}
  .game:hover{border-color:#4a4370;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,210,63,.08)}
+ .game.playing{border-color:rgba(255,210,63,.55);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,210,63,.12),0 0 26px rgba(255,210,63,.14)}
 }
 .ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 4px 10px;font-family:"JetBrains Mono";font-size:12px;color:var(--mute);flex-wrap:wrap}
 .ghead b{color:var(--yel);font-weight:600}

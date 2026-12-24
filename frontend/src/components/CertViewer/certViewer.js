@@ -2,10 +2,13 @@ import { $, esc } from '../../lib/helpers.js';
 import { CAREER, CERTS, SKT } from '../../config/site-data.js';
 
 {const d=$('#certDlg'),B=$('#cdB');
- const show=i=>{const [n,o,y,u]=CERTS[i];$('#cdT').textContent=n;$('#cdS').textContent=o+' · '+y;
+ const show=(i,tap)=>{const [n,o,y,u]=CERTS[i];$('#cdT').textContent=n;$('#cdS').textContent=o+' · '+y;
    B.innerHTML=!u||u==='#'?'<div class="ph">Certificate image will appear here.</div>':/\.pdf($|[?#])/i.test(u)?`<iframe src="${esc(u)}#toolbar=0&navpanes=0" title="${esc(n)}"></iframe>`:`<img src="${esc(u)}" alt="${esc(n)} certificate" draggable="false">`;
-   d.showModal()};
- $('#certs').addEventListener('click',e=>{const b=e.target.closest('.cdl')||(matchMedia('(hover:none),(max-width:1000px)').matches&&e.target.closest('.cert')?.querySelector('.cdl'));if(b)show(+b.dataset.ci)});
+   d.classList.toggle('tap',tap);d.showModal()};
+ // e.detail is 0 when the keyboard pressed the button and 1+ for a tap or click: only keyboard users get the
+ // yellow focus ring on the close button when the viewer opens (CertViewer.css)
+ $('#certs').addEventListener('click',e=>{const b=e.target.closest('.cdl')||(matchMedia('(hover:none),(max-width:1000px)').matches&&e.target.closest('.cert')?.querySelector('.cdl'));if(b)show(+b.dataset.ci,e.detail>0)});
+ d.addEventListener('keydown',()=>d.classList.remove('tap'));
  $('#cdX').addEventListener('click',()=>d.close());
  d.addEventListener('click',e=>{if(e.target===d)d.close()});
  B.addEventListener('contextmenu',e=>e.preventDefault())}

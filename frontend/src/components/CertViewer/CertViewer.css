@@ -9,6 +9,8 @@
 .cdx{margin-left:auto;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;font-size:14px;transition:transform .12s}
 .cdx:active{transform:scale(.92)}
 .cdx:focus:not(:focus-visible){outline:none}
+/* opened by a tap or click: no yellow ring on the close button (it comes back once a key is pressed) */
+.cdlg.tap .cdx:focus-visible{outline:none}
 .cdb{padding:18px;background:#0b0a12;display:grid;place-items:center;min-height:320px;max-height:calc(88vh - 70px);overflow:auto;scrollbar-width:none}
 .cdb::-webkit-scrollbar{display:none}
 .cdb img{max-width:100%;height:auto;border-radius:6px;user-select:none;-webkit-user-drag:none;pointer-events:none}
