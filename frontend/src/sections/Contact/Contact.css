@@ -2,8 +2,9 @@
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 /* contact */
 .cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
-.cl a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;flex-wrap:wrap}
-.cl a span{color:var(--mute);font-weight:400;overflow-wrap:anywhere}
+.cl button{width:100%;font:inherit;text-align:left;background:none;border:0;cursor:pointer}
+.cl :is(a,button){display:flex;justify-content:space-between;gap:12px 8px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;flex-wrap:wrap}
+.cl :is(a,button) span{color:var(--mute);font-weight:400;overflow-wrap:anywhere}
 form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px}
 #cform{transition:border-color .25s,box-shadow .25s}
 #cform:hover,#cform:focus-within{border-color:#4a4370;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 1px rgba(255,210,63,.08)}

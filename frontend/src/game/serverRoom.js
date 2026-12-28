@@ -30,7 +30,7 @@ function update(dt,now){
   px=clamp(px+v*72*dt,4,292);mv=v!==0;if(v)dir=v;
   const c=px+12;let n=-1;R.forEach((r,i)=>{if(Math.abs(c-(r.x+r.w/2))<22)n=i});
   if(n!==near){near=n;if(!inc&&n>=0)gmsg(`Rack ${R[n].n}. Press E to open it.`)}
-  if(n>=0){bub.hidden=false;bub.textContent='E ▸ '+R[n].n;bub.style.left=(c/320*100)+'%'}else bub.hidden=true;
+  if(n>=0){bub.hidden=false;bub.textContent=R[n].n;const w=scr.clientWidth,h=bub.offsetWidth/2+2;const at=c/320*w,x=clamp(at,h,w-h);bub.style.left=x+'px';bub.style.setProperty('--off',clamp(at-x,8-h,h-8)+'px')}else bub.hidden=true;
   if(keys.L||keys.R||target!==null)nextInc=now+8000;
   if(!inc&&now>nextInc){const opts=R.map((r,i)=>i).filter(i=>i!==near&&!visited.has(R[i].id));
     if(opts.length){const r=opts[Math.floor(Math.random()*opts.length)];inc={rack:r};gmsg(`Rack ${R[r].n} is blinking. Walk over and press E to see what's inside.`)}else nextInc=now+1e9}
@@ -65,7 +65,7 @@ new IntersectionObserver(es=>{inView=es[0].isIntersecting},{threshold:.1}).obser
 $('#playGo').addEventListener('click',e=>{e.stopPropagation();start()});
 $('#playBtn').addEventListener('click',()=>{$('#game').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});start()});
 // yellow glow on the game card (look in Hero.css, .game.playing), every screen: on only after a press of one of the
-// card's buttons (Lights on/off, PLAY, ◀, ▶, E); off after a click or tap outside the card and its rack popup.
+// card's buttons (Lights on/off, PLAY, ◀, ▶, E), the hero's "Play the server room" button, or a game key; off after a click or tap outside the card and its rack popup.
 // Clicks anywhere else inside them (the game screen, the header) leave it as it is.
 // The buttons count on click, so a keyboard press of a focused one counts too. The pad buttons also count the moment
 // they're pressed, as ◀ and ▶ are held down to walk (they can't scroll the page: touch-action:none in Hero.css).
@@ -73,7 +73,7 @@ $('#playBtn').addEventListener('click',()=>{$('#game').scrollIntoView({behavior:
 // swipe isn't a tap outside. Not focus: closing a rack popup gives focus back to whatever had it, maybe outside.
 // All in the capture phase, so no other handler can stop them.
 {const g=$('#game'),lit=s=>e=>{if(e.target.closest?.(s))g.classList.add('playing')};
- document.addEventListener('click',lit('#lightBtn,#playGo,.pad button'),true);
+ document.addEventListener('click',lit('#lightBtn,#playGo,#playBtn,.pad button'),true);
  document.addEventListener('pointerdown',lit('.pad button'),true);
  document.addEventListener('pointerup',e=>{if(!e.target.closest?.('#game,#modal'))g.classList.remove('playing')},true)}
 // before the game starts, a click or tap on the screen around the PLAY button does nothing: only the button starts it
@@ -84,13 +84,19 @@ const interact=()=>{if(!started)return start();if(near>=0)openRack(near);else gm
 $$('.pad button').forEach(b=>{const k=b.dataset.k;if(k==='E'){b.addEventListener('click',interact);return}
   const on=e=>{e.preventDefault();if(!started)start();keys[k]=true;target=null},off=()=>{keys[k]=false};
   b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off))});
+// the keys work only while the game screen has focus, so a mouse or touch press of a card button hands focus back to it.
+// Capture phase: runs before E opens a rack, so closing the rack returns to the screen too. detail 0 = keyboard press, left alone.
+{const back=e=>{if(started&&(e.type==='pointerup'||e.detail>0)&&document.activeElement.closest('.pad button,#lightBtn'))scr.focus({preventScroll:true})};
+ document.addEventListener('pointerup',back,true);document.addEventListener('click',back,true)}
 addEventListener('keydown',e=>{
   if(modalOpen){if(e.key==='Escape')closeModal();return}
-  if(document.activeElement!==scr)return;const k=e.key;
-  if(!started&&(k==='Enter'||k===' ')){e.preventDefault();start();return}
+  if(document.activeElement!==scr)return;const k=e.key,glow=()=>$('#game').classList.add('playing');
+  if(!started&&(k==='Enter'||k===' ')){e.preventDefault();start();glow();return}
   if(k==='ArrowLeft'||k==='a'||k==='A'){keys.L=true;e.preventDefault()}
   else if(k==='ArrowRight'||k==='d'||k==='D'){keys.R=true;e.preventDefault()}
-  else if(k==='e'||k==='E'||k==='Enter'||k===' '||k==='ArrowUp'){e.preventDefault();interact()}});
+  else if(k==='e'||k==='E'||k==='Enter'||k===' '||k==='ArrowUp'){e.preventDefault();interact()}
+  else return;
+  glow()});
 addEventListener('keyup',e=>{const k=e.key;if(k==='ArrowLeft'||k==='a'||k==='A')keys.L=false;if(k==='ArrowRight'||k==='d'||k==='D')keys.R=false});
 addEventListener('blur',()=>{keys.L=keys.R=false});
 ghud();requestAnimationFrame(loop);

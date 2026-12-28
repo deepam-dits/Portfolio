@@ -17,7 +17,7 @@ const CMDS={
   contact             open a ticket
   sudo hire           you know you want to
   clear · history`,
- whoami:()=>`Deepam · DevOps Engineer at Ditstek Innovations (since Apr 2024)
+ whoami:()=>`Deepam · DevOps Engineer at Ditstek Innovations (since Feb 2025)
 focus: AWS, GitHub Actions, Terraform, Docker, cloud cost`,
  skills:()=>SK.map(([n,l,t])=>pad(n,16)+'■'.repeat(l)+'□'.repeat(5-l)+'  '+t).join('\n'),
  projects:()=>pad('NAME',18)+pad('STATUS',10)+'GOAL\n'+WORK.map(w=>pad(w.n.toLowerCase().replace(/\s+/g,'-'),18)+pad(w.s==='bld'?'Building':'Running',10)+w.goal).join('\n'),

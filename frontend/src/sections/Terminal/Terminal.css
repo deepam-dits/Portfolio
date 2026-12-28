@@ -47,14 +47,11 @@
 @keyframes rspin{to{transform:rotate(360deg)}}
 .rsm{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .rsm span{color:var(--mute)}
-#resumeBtn2{transition:transform .2s,box-shadow .2s,background .2s}
-#resumeBtn2 .dla{color:inherit;display:inline-block}
+#resumeBtn2 svg{width:18px;height:18px}
+#resumeBtn2{font:inherit;font-weight:600;transition:transform .2s,box-shadow .2s,background .2s}
 #resumeBtn2:hover{transform:translateY(-2px);background:#ffdd66;box-shadow:0 6px 18px rgba(255,210,63,.35)}
-#resumeBtn2:hover .dla{animation:dlb .8s ease-in-out infinite}
-@keyframes rarr{0%,40%,100%{transform:translateY(0)}10%{transform:translateY(3px)}20%{transform:translateY(-2px)}30%{transform:translateY(3px)}}
 @keyframes rbeat{0%,40%,100%{transform:translateY(-2px) scale(1)}10%{transform:translateY(-2px) scale(1.03)}20%{transform:translateY(-2px) scale(1)}30%{transform:translateY(-2px) scale(1.025)}}
 @media(prefers-reduced-motion:reduce){#resumeBtn2{animation:none}}
-@keyframes dlb{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 .seg i.f{background:var(--yel)}
 .pill.a{color:var(--yel);border-color:rgba(255,210,63,.4)}
 /* terminal: blinking block cursor so visitors see where to type */

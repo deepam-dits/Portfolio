@@ -14,3 +14,10 @@
 .cap ul{margin:4px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}
 .cap li{padding:3px 0 3px 18px;position:relative}
 .cap li::before{content:"›";position:absolute;left:2px;color:var(--yel)}
+/* desktop and laptop: all five cards in one row. The section is as wide as the first one, so each card keeps close to its size */
+@media(min-width:1200px){
+ #do .wrap{max-width:1360px}
+ .caps{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .cap{padding:22px 18px}
+ .cap h3{font-size:18px}
+}

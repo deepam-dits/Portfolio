@@ -1,4 +1,4 @@
-import { $, esc, reduce } from '../../lib/helpers.js';
+import { $, copyText, esc, reduce, toast } from '../../lib/helpers.js';
 import { ME, ROLE, SKILLS_T } from '../../config/site-data.js';
 
 {const rt=$('#roleTx'),rv=$('#roleVar');
@@ -12,5 +12,8 @@ import { ME, ROLE, SKILLS_T } from '../../config/site-data.js';
       if(cur.length<tgt.length){cur=tgt.slice(0,cur.length+1);show(cur);return setTimeout(tick,65+Math.random()*50)}
       si=(si+1)%SEQ.length;setTimeout(tick,si===1?2200:1500)};
     setTimeout(tick,800)}}
-$('#resumeBtn2').href=ME.resume;
-$('#clinks').innerHTML=[['Email',ME.email,'mailto:'+ME.email],['Phone',ME.phone,'tel:'+ME.phone.replace(/\s/g,'')],['GitHub',ME.github.replace('https://',''),ME.github],['LinkedIn',ME.linkedin.replace('https://www.',''),ME.linkedin]].map(([a,b,h])=>`<a href="${esc(h)}">${a}<span>${esc(b)}</span></a>`).join('');
+// contact details: a click copies the email or phone number, and LinkedIn opens in a new tab
+$('#clinks').innerHTML=[['Email',ME.email,ME.email],['Phone',ME.phone,ME.phone.replace(/\s/g,'')]].map(([a,b,v])=>`<button type="button" data-copy="${esc(v)}" data-what="${a}" title="Copy ${a.toLowerCase()}">${a}<span>${esc(b)}</span></button>`).join('')
+  +`<a href="${esc(ME.linkedin)}" target="_blank" rel="noopener">LinkedIn<span>${esc(ME.linkedin.replace('https://www.linkedin.com/in/',''))}</span></a>`;
+$('#clinks').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+  toast(await copyText(b.dataset.copy)?b.dataset.what+' copied':"Couldn't copy. It's "+b.dataset.copy)});

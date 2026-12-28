@@ -24,7 +24,7 @@ const knownHash = (h) => {
 };
 
 let wired = false;
-const startPageWhenReady = () => import('../../lib/reveal.js').then((r) => r.startPage()); // section behaviour is attached once per page load
+const startPageWhenReady = () => Promise.all([import('../../site.js'), import('../../lib/reveal.js')]).then(([, r]) => r.startPage()); // section behaviour is attached once per page load
 
 export default function Main() {
   const [showLoader] = useState(() => isFirstVisit() && !reduce);
