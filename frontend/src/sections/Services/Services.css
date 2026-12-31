@@ -17,3 +17,9 @@
 .wb-say small{flex:none;color:var(--mute);font-size:13px}
 .wb-did{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;color:var(--mute)}
 .wb-did li::before{content:"›";color:var(--yel);font-weight:700;margin-right:8px}
+/* the examples of a tab */
+.wb-x{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wb-x button{min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(20,15,42,.28);color:var(--mute);font-size:14px;line-height:1.25;cursor:pointer;transition:border-color .2s,color .2s}
+.wb-x button:hover{color:var(--ink);border-color:#5d5489}
+.wb-x [aria-pressed=true]{border-color:var(--yel);color:var(--ink)}
+.wb-x .done::before{content:"✓ ";color:var(--grn);font-weight:700}

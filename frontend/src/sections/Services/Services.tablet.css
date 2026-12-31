@@ -7,3 +7,4 @@
 }
 /* two lines of text on every tab, so the window keeps one height */
 @media(min-width:601px) and (max-width:1000px){.wb-top p{min-height:3.2em}}
+@media(max-width:1000px){.wb-x{grid-template-columns:repeat(2,minmax(0,1fr))}}

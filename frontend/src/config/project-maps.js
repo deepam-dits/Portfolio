@@ -2,10 +2,12 @@
 // group: [name, first column, first row, last column, last row]
 // node:  id: [column, row, kind, icon, name, small text, what it does]
 // edge:  'from>to'
+// intro: what the voice guide says first
 // flow:  [name, step, step, ...]
 // step:  [[lines that light up], caption, [parts that are down], [parts that are healthy again]]; the last two only where something fails
 export const MAPS = {
   'Studio Booking': {
+    intro: 'This is Studio Booking. People book a studio in the app, and I keep the servers behind it healthy, and the cloud bill under control.',
     groups: [['AWS · EC2', 1, 0, 1, 2]],
     nodes: {
       users: [0, 1, 'who', 'users', 'Users', 'book a studio', 'People who open the booking app.'],
@@ -25,6 +27,7 @@ export const MAPS = {
     ],
   },
   EOB: {
+    intro: 'This is E O B. I set up two backends, one for development and one for staging, so the team can test a change before it is released.',
     groups: [['Dev', 2, 0, 2, 0], ['Staging', 2, 2, 2, 2]],
     nodes: {
       me: [0, 1, 'who', 'me', 'Me', 'DevOps', 'I set up the backend for both environments.'],
@@ -40,6 +43,7 @@ export const MAPS = {
     ],
   },
   KonverseAI: {
+    intro: 'This is Konverse A I. The backend runs in a container, so the developer gets the same working setup every time.',
     groups: [['Docker · dev', 1, 0, 2, 0]],
     nodes: {
       dev: [0, 1, 'who', 'users', 'Developer', 'builds features', 'Needs a backend that starts every time.'],
@@ -55,6 +59,7 @@ export const MAPS = {
     ],
   },
   'Ops agent': {
+    intro: 'This is Ops agent. I ask for a change in plain words, and an A I agent plans it with Terraform and applies it in the cloud.',
     groups: [['Cloud', 3, 0, 3, 2]],
     nodes: {
       me: [0, 1, 'who', 'me', 'Me', 'asks for a change', 'I say what I need.'],
@@ -67,6 +72,43 @@ export const MAPS = {
     flows: [
       ['A change on AWS', [['me>agent'], 'I ask for an infrastructure change.'], [['agent>plan'], 'The agent plans it with Terraform.'], [['plan>aws'], 'The plan is applied on AWS.']],
       ['A change on Azure', [['me>agent'], 'I ask the same way.'], [['agent>plan'], 'The agent plans it with Terraform.'], [['plan>az'], 'This time it is applied on Azure.']],
+    ],
+  },
+  'This portfolio': {
+    intro: 'This is the site you are looking at. Only the web server faces the internet, and every message goes through checks before it reaches me.',
+    groups: [['Docker', 1, 0, 3, 0]],
+    nodes: {
+      you: [0, 0, 'who', 'users', 'Visitor', 'opens the site', 'Anyone on the internet, and that includes bots.'],
+      web: [1, 0, 'run', 'server', 'Web server', 'nginx, no root', 'The only part that faces the internet. It runs without root access.'],
+      api: [2, 0, 'run', 'gear', 'API', 'private network', 'Reached only through the web server. It runs without root access too.'],
+      guard: [3, 0, 'ops', 'shield', 'Ticket checks', 'limit and validate', 'Drops bots, limits how often one visitor can write, and checks every field.'],
+      keys: [2, 1, 'ci', 'key', 'Secrets', 'outside the code', 'Passwords are handed to the API when it starts. They are never in the code or in the image.'],
+      mail: [4, 0, 'who', 'log', 'My inbox', 'a clean ticket', 'Only tickets that pass every check arrive here.'],
+    },
+    edges: ['you>web', 'web>api', 'keys>api', 'api>guard', 'guard>mail'],
+    flows: [
+      ['A real ticket', [['you>web'], 'You send the contact form.'], [['web>api'], 'The web server passes it to the API on a private network.'], [['api>guard'], 'Every field and the email address are checked.'], [['guard>mail'], 'The ticket arrives in my inbox.']],
+      ['A bot tries', [['you>web'], 'A bot fills in the same form.'], [['web>api', 'api>guard'], 'It fills in a field that people never see.'], [['api>guard'], 'The ticket is dropped here, and no email is sent.']],
+      ['Keeping secrets', [['keys>api'], 'The API gets its passwords when it starts, from outside the code.'], [['web>api'], 'The API has no public address, so only the web server can reach it.']],
+    ],
+  },
+  'Ticket API': {
+    intro: 'This is the Ticket A P I. It is a small Python service that turns the contact form into a ticket, and keeps bots and wrong addresses out.',
+    groups: [['Python · FastAPI', 1, 0, 3, 1]],
+    nodes: {
+      form: [0, 0, 'who', 'users', 'Contact form', 'on this site', 'Sends the name, email and message of a visitor.'],
+      api: [1, 0, 'run', 'code', 'Contact route', 'FastAPI', 'Receives the ticket and makes sure every field is there and makes sense.'],
+      bot: [2, 0, 'ops', 'shield', 'Bot trap', 'hidden field', 'People never see this field. A bot fills it in, and its ticket is dropped.'],
+      limit: [3, 0, 'ops', 'gear', 'Rate limit', 'per visitor', 'One visitor can send only a few tickets in a short time.'],
+      mail: [3, 1, 'ops', 'log', 'Address check', 'does it exist?', 'Looks up the mail server of the address before anything is sent.'],
+      box: [4, 1, 'who', 'me', 'My inbox', 'ticket with an ID', 'The ticket arrives here, and the visitor gets a confirmation email.'],
+      test: [1, 1, 'ci', 'pulse', 'Automated tests', 'pytest', 'Send good tickets, bots and broken input to the API and check every answer.'],
+    },
+    edges: ['form>api', 'api>bot', 'bot>limit', 'limit>mail', 'mail>box', 'test>api'],
+    flows: [
+      ['A good ticket', [['form>api'], 'You send the form, and every field is checked.'], [['api>bot', 'bot>limit'], 'You are not a bot, and you are not sending ten at once.'], [['limit>mail'], 'Your email address really exists.'], [['mail>box'], 'I get a ticket with an ID, and you get a confirmation.']],
+      ['Too many at once', [['form>api'], 'Somebody presses send again and again.'], [['api>bot', 'bot>limit'], 'The rate limit is reached.', ['limit']], [['form>api'], 'They are asked to try again in a few minutes. My inbox stays quiet.', [], ['limit']]],
+      ['Testing a change', [['test>api'], 'The tests send good tickets, bots and broken input to the API.'], [['api>bot', 'bot>limit', 'limit>mail'], 'Every answer has to be the right one, also when mail is down.']],
     ],
   },
 };
@@ -84,5 +126,7 @@ export const ICON = {
   chip: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21"/>',
   log: '<path d="M6 3h9l4 4v14H6zM9.5 11h6M9.5 14.5h6M9.5 18h3.5"/>',
   code: '<path d="M8 5l-5 7 5 7M16 5l5 7-5 7"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  key: '<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16 7l3 3M13.5 9.5l2 2"/>',
   cloud: '<path d="M7 18.5a4.5 4.5 0 01-.6-8.96A6 6 0 0118 11a3.8 3.8 0 01-.5 7.5z"/>',
 };

@@ -1,1 +1,6 @@
-/* tablet (601–1000px): no rules yet */
+@media(max-width:1000px){
+ .wk{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #workGrid{gap:18px}
+ .pj-m .mm{height:92px}
+ .pj-f .kinds,.pj-f .wgo{width:100%}
+}

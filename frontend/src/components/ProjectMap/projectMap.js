@@ -1,31 +1,29 @@
-import { $, $$, esc, reduce } from '../../lib/helpers.js';
+import { $, esc, reduce } from '../../lib/helpers.js';
 import { WORK } from '../../config/site-data.js';
 import { ICON, KIND, MAPS } from '../../config/project-maps.js';
+import { flip, lift, settle } from './popup.js';
+import { hush, speak } from './voice.js';
 
 const STEP_MS = 2600, BUILD_MS = 1300; // time on each step, and for the map to build itself first
 const HINT = 'Tap any part of the map to see what it does.';
 const icon = (i) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[i]}</svg>`;
 const svgEl = (n, a = {}) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in a) e.setAttribute(k, a[k]); return e; };
 
-/* ---------- small live map at the bottom of every project card ---------- */
-const mini = (m) => {
+/* ---------- small live map on every project card ---------- */
+export const mini = (name) => {
+  const m = MAPS[name]; if (!m) return '';
   const at = (id) => [m.nodes[id][0] * 62 + 16, m.nodes[id][1] * 26 + 12];
   const path = (e) => { const [a, b] = e.split('>').map(at), x = (a[0] + b[0]) / 2; return `M${a}C${x} ${a[1]} ${x} ${b[1]} ${b}`; };
   const live = m.flows[0].slice(1).flatMap((s) => s[0]);
   const lines = m.edges.map((e) => `<path d="${path(e)}"/>`).join('');
   const packets = reduce ? '' : live.map((e, i) => `<circle r="2.4" class="fly"><animateMotion dur="2.4s" begin="${-i * 0.6}s" repeatCount="indefinite" path="${path(e)}"/></circle>`).join('');
   const parts = Object.keys(m.nodes).map((id) => { const [x, y] = at(id); return `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" rx="4" style="--k:${KIND[m.nodes[id][2]]}"/>`; }).join('');
-  return `<svg class="mm" viewBox="0 0 280 76" aria-hidden="true">${lines}${packets}${parts}</svg>`;
+  const [w, h] = [0, 1].map((k) => Math.max(...Object.keys(m.nodes).map((id) => at(id)[k])) + [16, 12][k]); // the map sits in the middle, every map at the same scale
+  return `<svg class="mm" viewBox="${(w - 280) / 2} ${(h - 76) / 2} 280 76" aria-hidden="true">${lines}${packets}${parts}</svg>`;
 };
-$$('#workGrid .case').forEach((c, i) => {
-  const m = MAPS[WORK[i].n]; if (!m) return;
-  c.classList.add('hasmap'); c.dataset.w = i;
-  c.insertAdjacentHTML('beforeend', `<button type="button" class="rmo" aria-label="See how ${esc(WORK[i].n)} works">${mini(m)}<span>See how it works <b aria-hidden="true">→</b></span></button>`);
-});
-
 /* ---------- the map itself ---------- */
-const d = $('#rm'), body = $('#rmBody'), board = $('#rmB'), list = $('#rmL'), go = $('#rmGo'), note = $('#rmN'), tabs = $('#rmF');
-let m, flow = 0, step = -1, timer = 0, starting = 0, pos = {}, lines, drawn = '';
+const d = $('#rm'), box = $('#rmW'), body = $('#rmBody'), board = $('#rmB'), list = $('#rmL'), go = $('#rmGo'), note = $('#rmN'), tabs = $('#rmF');
+let m, project = 0, picked = null, flow = 0, step = -1, timer = 0, starting = 0, pos = {}, lines, drawn = '';
 
 const sizeNow = () => board.clientWidth + 'x' + board.clientHeight;
 const steps = () => m.flows[flow].slice(1);
@@ -85,36 +83,91 @@ function play(from) {
   if (!reduce) timer = setInterval(() => { step++; paint(); if (step >= steps().length - 1) stop(); }, STEP_MS);
   label();
 }
-function pick(i, wait = 0) {
+// auto: play the steps by itself (the voice guide moves them on its own)
+function pick(i, wait = 0, auto = true) {
   flow = i; step = -1; info(null);
   [...tabs.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   tabs.scrollTo({ left: tabs.children[i].offsetLeft - tabs.offsetLeft - 40, behavior: reduce ? 'auto' : 'smooth' }); // phones: the buttons are one row that scrolls sideways
   list.innerHTML = steps().map((s, k) => `<li data-n="${k + 1}"><button type="button" data-s="${k}">${esc(s[1])}</button></li>`).join('');
   stop(); paint();
+  if (!auto) return;
   if (wait) starting = setTimeout(() => play(0), wait); else play(0);
 }
 function info(id) {
+  picked = id;
   board.querySelectorAll('.rm-r').forEach((r) => r.setAttribute('aria-pressed', r.dataset.n === id)); note.classList.toggle('full', !!id);
+  lines.querySelectorAll('path').forEach((p) => p.classList.toggle('tie', !!id && p.dataset.e.split('>').includes(id)));
   if (!id) { note.textContent = HINT; return; }
-  const [, , kind, , name, , what] = m.nodes[id]; note.style.setProperty('--k', KIND[kind]); note.innerHTML = `<b>${esc(name)}</b>${esc(what)}`;
+  const [, , kind, , name, , what] = m.nodes[id]; note.style.setProperty('--k', KIND[kind]);
+  const near = [...new Set(m.edges.map((e) => e.split('>')).filter((e) => e.includes(id)).flat())].filter((n) => n !== id).map((n) => m.nodes[n][4]);
+  note.innerHTML = `<b>${esc(name)}</b>${esc(what)}<em>Connected to ${esc(near.join(', '))}</em><button type="button" class="rm-hear">Hear this part</button>`;
 }
-function open(card) {
-  const w = WORK[+card.dataset.w], r = card.getBoundingClientRect(); m = MAPS[w.n]; flow = 0;
+function load(i, build = true) {
+  const w = WORK[i]; project = i; m = MAPS[w.n]; flow = 0;
   $('#rmT').textContent = w.n; $('#rmS').textContent = w.goal; $('#rmI').textContent = w.i; d.style.setProperty('--p', w.c);
   tabs.innerHTML = m.flows.map((f, i) => `<button type="button" data-f="${i}">${esc(f[0])}</button>`).join('');
-  document.documentElement.classList.add('rm-lock'); d.showModal(); body.scrollTop = 0;
-  draw(true); pick(0, reduce ? 0 : BUILD_MS);
-  if (sizeNow() !== drawn) { draw(true); paint(); } // on tablets the step list, filled just now, takes some of the map's height
-  // the map grows out of the card that was clicked
-  if (!reduce) { const t = d.getBoundingClientRect(); d.animate([{ transform: `translate(${r.x + r.width / 2 - t.x - t.width / 2}px,${r.y + r.height / 2 - t.y - t.height / 2}px) scale(${r.width / t.width},${r.height / t.height})`, opacity: 0.3 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+  if (!d.open) d.showModal(); body.scrollTop = 0;
+  draw(build); pick(0, reduce ? 0 : BUILD_MS, build);
+  if (sizeNow() !== drawn) { draw(build); paint(); } // on tablets the step list, filled just now, takes some of the map's height
+}
+/* ---------- out of the card and back into it (popup.js) ---------- */
+let home = null, from = null, moving = false, leaving = false;
+const calm = (e) => e.getAnimations().forEach((a) => a.cancel());
+// i: number of the project. find(i): the card on the page the map comes from, or null
+export async function openMap(i, find) {
+  if (d.open || moving) return; home = find; from = reduce ? null : home(i); leaving = false;
+  if (!from) { document.documentElement.classList.add('rm-lock'); load(i); return; }
+  moving = true; await lift(from); document.documentElement.classList.add('rm-lock'); box.classList.add('wait'); load(i, false);
+  d.classList.remove('leave'); await flip(d, box, from, true); calm(box); moving = false; if (!d.open) return;
+  if (leaving) { shut(); return; }
+  pick(0); // the map is printed on the card already
+}
+async function shut() {
+  if (moving) { leaving = true; return; } // still opening: close as soon as it has arrived
+  endGuide(); stop(); const to = reduce ? null : home?.(project); if (!to) { d.close(); return; }
+  if (to !== from) { if (from) settle(from); from = to; const r = to.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) to.scrollIntoView({ block: 'center', behavior: 'instant' }); moving = true; await lift(to, 1); if (!d.open) return; }
+  moving = true; body.scrollTop = 0; d.classList.add('leave'); await flip(d, box, from, false); d.close();
 }
 
-$('#workGrid').addEventListener('click', (e) => { const c = e.target.closest('.hasmap'); if (c && !String(getSelection())) open(c); });
-$('#rmX').addEventListener('click', () => d.close());
-d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
-d.addEventListener('close', () => { stop(); document.documentElement.classList.remove('rm-lock'); });
+/* ---------- voice guide: reads the map aloud and lights up each step as it speaks ---------- */
+const caption = $('#rmS'), voiceBtn = $('#rmV');
+function endGuide() {
+  hush(); if (!d.classList.contains('talk')) return;
+  d.classList.remove('talk'); caption.textContent = WORK[project].goal; voiceBtn.setAttribute('aria-pressed', false); voiceBtn.lastChild.textContent = 'Listen';
+}
+async function guide() {
+  stop(); hush(); d.classList.add('talk'); voiceBtn.setAttribute('aria-pressed', true); voiceBtn.lastChild.textContent = 'Stop';
+  const tell = (t) => { caption.textContent = t; return speak(t); };
+  pick(0, 0, false); await tell(m.intro);
+  for (let f = 0; f < m.flows.length; f++) {
+    pick(f, 0, false); await tell(m.flows[f][0] + '.');
+    for (let s = 0; s < steps().length; s++) { step = s; paint(); await tell(steps()[s][1]); }
+  }
+  await tell('That is the whole map. Tap any part to see what it does.'); label(); endGuide();
+}
+function turnTo(by) { // next or previous project that has a map
+  endGuide(); stop(); let i = project; do i = (i + by + WORK.length) % WORK.length; while (!MAPS[WORK[i].n]); load(i);
+}
+voiceBtn.addEventListener('click', () => { if (d.classList.contains('talk')) endGuide(); else guide(); });
+$('#rmL1').addEventListener('click', () => turnTo(-1)); $('#rmL2').addEventListener('click', () => turnTo(1));
+// whatever the visitor starts by hand takes over from the guide
+for (const e of [tabs, list, go]) e.addEventListener('click', endGuide, true);
+note.addEventListener('click', (e) => { if (!e.target.closest('.rm-hear')) return; const id = board.querySelector('[aria-pressed=true]')?.dataset.n; if (id) { endGuide(); stop(); speak(`${m.nodes[id][4]}. ${m.nodes[id][6]}`); } });
+d.addEventListener('keydown', (e) => {
+  const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!by) return; e.preventDefault(); endGuide(); stop();
+  step = Math.max(0, Math.min(steps().length - 1, step + by)); paint(); label();
+});
+
+$('#rmX').addEventListener('click', shut);
+d.addEventListener('click', (e) => { if (e.target === d) shut(); });
+d.addEventListener('cancel', (e) => { if (e.cancelable) { e.preventDefault(); shut(); } }); // a browser may insist on closing at once; the close event then cleans up
+d.addEventListener('close', () => {
+  endGuide(); stop(); d.querySelectorAll('.ghost').forEach((e) => e.remove()); calm(box); box.classList.remove('wait'); moving = false;
+  if (from) { settle(from); from = null; }
+  document.documentElement.classList.remove('rm-lock');
+});
 tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(+b.dataset.f); });
 list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { step = +b.dataset.s; stop(); paint(); } });
 go.addEventListener('click', () => { if (timer) stop(); else play(step >= steps().length - 1 ? 0 : Math.max(0, step)); });
 board.addEventListener('click', (e) => { const r = e.target.closest('.rm-r'); if (r) info(r.dataset.n); });
-new ResizeObserver(() => { if (d.open && m && sizeNow() !== drawn) { draw(); paint(); } }).observe(board);
+new ResizeObserver(() => { if (d.open && m && sizeNow() !== drawn) { const part = picked; draw(); paint(); if (part) info(part); } }).observe(board);

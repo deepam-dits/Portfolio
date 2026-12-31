@@ -2,7 +2,7 @@
  .wb-main{padding:18px 14px}
  .wb-top{flex-direction:column;align-items:stretch;gap:14px}
  .wb-top p{min-height:3.2em}
- .wb-scr{height:396px}
+ .wb-scr{height:432px}
  .wb-say{min-height:4.8em;flex-direction:column;justify-content:space-between;gap:4px}
  .wb-did{min-height:112px;flex-direction:column;flex-wrap:nowrap}
 }

@@ -1,18 +1,17 @@
-/* project card: the live strip that opens the map */
-.hasmap{cursor:pointer}
-.rmo{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin-top:auto;padding:10px 20px 10px 14px;border:0;border-top:1px solid var(--line);border-radius:0 0 11px 11px;cursor:pointer;text-align:left;background:#0f0d18 radial-gradient(#2a2540 1px,transparent 1.2px) 0 0/14px 14px;transition:background-color .2s}
-.rmo span{flex:none;font-weight:600;font-size:15px;color:var(--yel)}
-.rmo span b{display:inline-block;transition:transform .2s}
+/* small live map on the project cards */
 .mm{height:76px;flex:0 1 280px;min-width:0;overflow:visible}
 .mm path{fill:none;stroke:#453e63;stroke-width:1.4}
 .mm rect{fill:#1b1828;stroke:var(--k);stroke-width:1.6}
 .mm .fly{fill:var(--yel)}
-@media(hover:hover){.hasmap:hover{border-color:rgba(255,210,63,.5)}.hasmap:hover .rmo span b{transform:translateX(5px)}}
 /* resource map */
 html.rm-lock{overflow:hidden}
-.rm{padding:0;width:min(1240px,96vw);height:min(720px,92vh);max-width:none;max-height:none;border:1px solid #4a4368;border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.7);overflow:hidden}
-.rm[open]{display:flex;flex-direction:column}
-.rm::backdrop{background:rgba(8,7,14,.78)}
+.rm{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ink);overflow:hidden}
+.rmw{display:flex;flex-direction:column;position:relative;width:min(1240px,96vw);height:min(720px,92vh);max-width:none;max-height:none;border:1px solid #4a4368;border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.7);overflow:hidden}
+.rm[open]{display:grid;place-items:center}
+.rm::backdrop{background:rgba(8,7,14,.8);animation:rmfade .5s;transition:opacity .45s}.rm.leave::backdrop{opacity:0}
+.rmw.wait{visibility:hidden}.rmw.wait *,.rmw.wait *::before{transition:none!important}
+.ghost{position:fixed!important;inset:auto;margin:0!important;z-index:3;pointer-events:none;translate:none!important;rotate:none!important;transition:none!important;box-shadow:0 34px 70px rgba(0,0,0,.65),0 0 54px rgba(255,210,63,.4)}
+.away{visibility:hidden}
 .rm-h{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:#16131f}
 .rm-h h2{font-size:21px}.rm-h small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
 .rm-h .pi{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none;font:700 16px "Inter Tight",sans-serif;color:var(--p);background:color-mix(in srgb,var(--p) 15%,transparent)}
@@ -69,6 +68,21 @@ html.rm-lock{overflow:hidden}
 .failing .rm-e circle{fill:#ff9b8c;stroke:rgba(255,107,90,.3)}
 .healed .rm-e path.now{stroke:var(--grn)}
 @keyframes rmshake{25%{translate:-3px 0}75%{translate:3px 0}}
+/* header: voice guide and project arrows. While the guide talks, its words replace the line under the name */
+.rm-a{margin-left:auto;display:flex;gap:8px;flex:none}.rm-a+.cdx{margin-left:0}
+.rm-a button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:36px;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:19px;line-height:1;cursor:pointer;transition:border-color .2s,color .2s}
+.rm-a button:hover{border-color:var(--yel);color:var(--yel)}
+#rmV{min-width:112px;font-size:15px;font-weight:600;color:var(--yel);border-color:rgba(255,210,63,.45)}
+#rmV i{display:flex;align-items:center;gap:3px;height:16px}
+#rmV b{width:3px;height:100%;border-radius:2px;background:currentColor;transform:scaleY(.45)}#rmV b:nth-child(2){transform:scaleY(1)}
+#rmV[aria-pressed=true]{background:var(--yel);color:#14121f}
+#rmV[aria-pressed=true] b{animation:rmtalk .7s ease-in-out infinite alternate}#rmV[aria-pressed=true] b:nth-child(2){animation-delay:-.45s}#rmV[aria-pressed=true] b:nth-child(3){animation-delay:-.2s}
+@keyframes rmtalk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.rm.talk #rmS{color:var(--yel)}
+/* the lines of the part that was tapped */
+.rm-e path.tie{stroke:var(--grn);stroke-width:2.6}
+.rm-n em{display:block;margin-top:6px;font-style:normal;color:var(--grn)}
+.rm-n .rm-hear{margin-top:9px;padding:0;border:0;background:none;color:var(--yel);font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.rm-r.down{animation:none}}
 /* low laptop screens: three flow buttons and four steps still fit */
 @media(max-height:640px){.rm-p{gap:9px}.rm-n{padding:8px 12px}}

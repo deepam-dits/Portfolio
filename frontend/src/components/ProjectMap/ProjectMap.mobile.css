@@ -1,7 +1,10 @@
 @media(max-width:600px){
- .rm{width:100vw;height:100dvh;border:0;border-radius:0}
+ .rmw{width:100vw;height:100dvh;border:0;border-radius:0}
  .rm-b{display:block;overflow:auto;overscroll-behavior:contain}
- .rm-h small{font-size:13px}
+ .rm-h{flex-wrap:wrap;gap:10px 12px;padding:10px 14px}
+ .rm-h>div:not(.rm-a){flex:1}
+ .rm-h small{font-size:13px;min-height:3.2em}
+ .rm-a{order:3;width:100%}.rm-a button{height:42px;min-width:46px}.rm-a #rmV{flex:1}
  .rm-r{padding:4px}
  .rm-r b{font-size:13px}
  /* the steps stay in view under the map while it plays */
