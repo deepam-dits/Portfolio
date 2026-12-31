@@ -17,7 +17,7 @@ const CAPS=[['environments','Environments','Dev, staging and production backends
  ['iac','Infrastructure as code','Infrastructure written down, reviewed and repeatable across clouds.',['Terraform on AWS and Azure','Reviewed plans before apply','Preparing for the Associate cert'],'<path d="M8 4L3 12l5 8M16 4l5 8-5 8M14 4l-4 16"/>'],
  ['security','Security','Security built into every stage, from the first commit to production.',['Least-privilege access','Secrets kept out of the code','Security checks in the pipeline'],'<path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>']];
 const CERTS=[['Certification name','Issuing organisation','Year','#'],['Certification name','Issuing organisation','Year','#']];
-const SKT=[['AWS','cloud',4],['Terraform','iac',3],['Jenkins','ci/cd',3],['GitHub Actions','ci/cd',4],['Docker','containers',4],['Kubernetes','orchestration',3],['Prometheus/Grafana','monitoring',3],['Linux','systems',4],['Python/Go','languages',3]];
+const SKT=[['AWS','cloud',4],['Terraform','iac',3],['Jenkins','ci/cd',3],['GitHub Actions','ci/cd',4],['Docker','containers',4],['Kubernetes','orchestration',3],['Prometheus/Grafana','monitoring',3],['Linux','systems',4],['Python','languages',3],['Go','languages',3]];
 const STACK=[['cloud',[['AWS',4,'daily'],['Azure',2,'learning']]],['ci/cd',[['GitHub Actions',4,'daily']]],['containers',[['Docker',3,'regular']]],['infrastructure as code',[['Terraform',3,'cert prep']]],['systems',[['Linux / Bash',4,'daily']]],['finops',[['Cost control',4,'daily']]]];
 const ROLE='DevOps Engineer';
 const SKILLS_T=['Amazon Web Services (AWS)','Terraform','Jenkins','GitHub Actions','Kubernetes','Prometheus/Grafana','Docker','Linux','Python/Go'];

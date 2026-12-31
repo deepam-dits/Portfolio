@@ -1,0 +1,74 @@
+/* project card: the live strip that opens the map */
+.hasmap{cursor:pointer}
+.rmo{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin-top:auto;padding:10px 20px 10px 14px;border:0;border-top:1px solid var(--line);border-radius:0 0 11px 11px;cursor:pointer;text-align:left;background:#0f0d18 radial-gradient(#2a2540 1px,transparent 1.2px) 0 0/14px 14px;transition:background-color .2s}
+.rmo span{flex:none;font-weight:600;font-size:15px;color:var(--yel)}
+.rmo span b{display:inline-block;transition:transform .2s}
+.mm{height:76px;flex:0 1 280px;min-width:0;overflow:visible}
+.mm path{fill:none;stroke:#453e63;stroke-width:1.4}
+.mm rect{fill:#1b1828;stroke:var(--k);stroke-width:1.6}
+.mm .fly{fill:var(--yel)}
+@media(hover:hover){.hasmap:hover{border-color:rgba(255,210,63,.5)}.hasmap:hover .rmo span b{transform:translateX(5px)}}
+/* resource map */
+html.rm-lock{overflow:hidden}
+.rm{padding:0;width:min(1240px,96vw);height:min(720px,92vh);max-width:none;max-height:none;border:1px solid #4a4368;border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.7);overflow:hidden}
+.rm[open]{display:flex;flex-direction:column}
+.rm::backdrop{background:rgba(8,7,14,.78)}
+.rm-h{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:#16131f}
+.rm-h h2{font-size:21px}.rm-h small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+.rm-h .pi{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none;font:700 16px "Inter Tight",sans-serif;color:var(--p);background:color-mix(in srgb,var(--p) 15%,transparent)}
+.rm-b{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 316px}
+.rm-board{position:relative;overflow:hidden;background:#0d0b15 radial-gradient(#262139 1px,transparent 1.3px) 0 0/22px 22px}
+.rm-board::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,color-mix(in srgb,var(--p) 13%,transparent),transparent)}
+.rm-g{position:absolute;border:1px dashed #514a75;border-radius:16px;background:rgba(120,110,190,.055)}
+/* above the lines, so a line entering the frame never runs through its name */
+.rm-g span{position:absolute;z-index:1;left:8px;top:2px;padding:0 4px;background:#13111f;font:600 12px/18px "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
+.rm-e{position:absolute;inset:0;width:100%;height:100%}
+.rm-e path{fill:none;stroke:#4d4570;stroke-width:1.6;transition:stroke .3s,stroke-width .3s}
+.rm-e path.on{stroke:rgba(255,210,63,.55);stroke-width:2}
+.rm-e path.now{stroke:var(--yel);stroke-width:2.6}
+.rm-e circle{fill:#ffe27a;stroke:rgba(255,210,63,.28);stroke-width:6}
+.rm-r{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 6px;border-radius:12px;border:1px solid var(--line);border-top:2px solid var(--k);background:#1b1828;cursor:pointer;text-align:center;transition:opacity .3s,box-shadow .3s,border-color .3s}
+.rm-r i{display:grid;place-items:center;height:26px}
+.rm-r svg{width:23px;height:23px;fill:none;stroke:var(--k);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rm-r b{font-size:14px;font-weight:600;line-height:1.2}.rm-r small{font-size:12px;line-height:1.25;color:var(--mute)}
+.rm-r.dim{opacity:.42}
+.rm-r.hot{border-color:var(--yel);box-shadow:0 0 0 3px rgba(255,210,63,.16),0 0 28px rgba(255,210,63,.28)}
+.rm-r[aria-pressed=true]{border-color:var(--k);opacity:1}
+@media(hover:hover){.rm-r:hover{border-color:var(--k);opacity:1}}
+.build .rm-r{animation:rmin .45s cubic-bezier(.3,1.4,.5,1) calc(.15s + var(--c)*.13s) backwards}
+.build .rm-g{animation:rmfade .5s ease .1s backwards}
+.build .rm-e path{stroke-dasharray:1;animation:rmline .5s ease calc(.45s + var(--i)*.07s) backwards}
+@keyframes rmin{from{opacity:0;scale:.5}}
+@keyframes rmfade{from{opacity:0}}
+@keyframes rmline{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.rm-p{display:flex;flex-direction:column;gap:14px;padding:18px;border-left:1px solid var(--line);overflow:auto;scrollbar-width:none}
+.rm-f{display:flex;flex-wrap:wrap;gap:8px}
+.rm-f button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:14px;cursor:pointer}
+.rm-f button[aria-pressed=true]{border-color:var(--yel);color:var(--yel)}
+.rm-p ol{list-style:none;margin:0;padding:0}
+.rm-p li{position:relative}
+.rm-p li button{display:block;width:100%;text-align:left;padding:8px 6px 8px 38px;border:0;border-radius:8px;background:none;color:var(--mute);font-size:15px;line-height:1.45;cursor:pointer;transition:color .3s}
+.rm-p li::before{content:attr(data-n);position:absolute;left:4px;top:8px;width:23px;height:23px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:600 12px "JetBrains Mono",monospace;color:var(--mute);background:var(--panel);transition:.3s;pointer-events:none}
+.rm-p li.now button{color:var(--ink)}.rm-p li.now::before{background:var(--yel);border-color:var(--yel);color:#14121f}
+.rm-p li.done::before{content:"✓";color:var(--grn);border-color:var(--grn)}
+#rmGo{align-self:start;min-height:42px;font-size:15px}
+.rm-n{margin-top:auto;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:14px;line-height:1.5}
+.rm-n.full{border-left:3px solid var(--k);color:#cbc6e2}
+.rm-n b{display:block;color:var(--ink);font-size:15px}
+/* a part that fails, and the same part repaired */
+.rm-board{transition:box-shadow .4s}
+.rm-board.failing{box-shadow:inset 0 0 90px rgba(255,107,90,.22)}
+.rm-r.down{opacity:1;border-color:var(--red);box-shadow:0 0 0 3px rgba(255,107,90,.2),0 0 34px rgba(255,107,90,.45);animation:rmshake .4s ease 2}
+.rm-r.down svg{stroke:var(--red)}
+.rm-r.up{border-color:var(--grn);box-shadow:0 0 0 3px rgba(124,242,154,.2),0 0 34px rgba(124,242,154,.4)}
+.rm-r.down::after,.rm-r.up::after{position:absolute;right:-8px;top:-11px;padding:1px 7px;border-radius:10px;font:600 11px/17px "JetBrains Mono",monospace;color:#14121f}
+.rm-r.down::after{content:"down";background:var(--red)}
+.rm-r.down[data-n=health]::after{content:"alert"}
+.rm-r.up::after{content:"healthy";background:var(--grn)}
+.failing .rm-e path.now{stroke:var(--red)}
+.failing .rm-e circle{fill:#ff9b8c;stroke:rgba(255,107,90,.3)}
+.healed .rm-e path.now{stroke:var(--grn)}
+@keyframes rmshake{25%{translate:-3px 0}75%{translate:3px 0}}
+@media(prefers-reduced-motion:reduce){.rm-r.down{animation:none}}
+/* low laptop screens: three flow buttons and four steps still fit */
+@media(max-height:640px){.rm-p{gap:9px}.rm-n{padding:8px 12px}}

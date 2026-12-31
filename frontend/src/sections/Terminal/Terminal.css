@@ -13,18 +13,6 @@
 .tin input{flex:1;background:transparent;border:0;outline:none;font:16px "JetBrains Mono",monospace;min-height:36px;color:#fff}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .quick button{min-height:40px;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:0 12px;font-family:"JetBrains Mono";font-size:13px;cursor:pointer}
-.term.skw{font-size:15px}
-.skt{padding:16px 20px;overflow-x:auto}
-.skt table{border-collapse:collapse;width:100%;min-width:420px}
-.skt th{text-align:left;font-weight:400;color:#7d7896;font-size:12px;padding:0 24px 10px 0;letter-spacing:.04em}
-.skt td{padding:7px 24px 7px 0;white-space:nowrap;color:#e9e6f5}
-.skt td.t{color:var(--yel);font-weight:600}
-.skt .lv{letter-spacing:3px}
-.skt .lv i{font-style:normal;color:#3d3760;transition:color .3s}
-.skt .lv i.f{color:var(--grn);animation:glow 2.4s ease-in-out infinite}
-@keyframes glow{50%{text-shadow:0 0 7px rgba(124,242,154,.85)}}
-.skt .lv .lvt{letter-spacing:normal;margin-left:12px;font-family:"JetBrains Mono";font-size:12px;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:2px 10px;vertical-align:middle}
-.skt .lv .lvt.a{color:var(--grn);border-color:rgba(124,242,154,.35)}
 .certs{margin-top:40px}
 .certs .ck{font-family:"JetBrains Mono";font-size:13px;color:var(--grn)}
 .certs h3{font-size:22px;margin:6px 0 4px}

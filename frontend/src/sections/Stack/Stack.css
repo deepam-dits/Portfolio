@@ -1,10 +1,28 @@
-/* stack */
-.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}
-.sk{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6.5em;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.sk .m{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
-.sk .m i{display:block;height:100%;width:0;background:var(--yel);border-radius:4px;transition:width 1s ease}
-.sk small{color:var(--mute);font-size:13px;text-align:right;white-space:nowrap}
-.road{margin-top:30px}
-.road h3{font-size:16px;margin-bottom:12px;color:var(--mute);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{border:1.5px dashed #5b5480;border-radius:20px;padding:5px 12px;font-size:14px}
+/* harbor game on the left, the tools on the right */
+.hb{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.hb-game{display:flex;flex-direction:column;background:#0b0a12;border:1px solid var(--line);border-radius:14px;padding:12px;transition:border-color .25s,box-shadow .25s}
+.hb-game.playing{border-color:rgba(255,210,63,.55);box-shadow:0 0 0 1px rgba(255,210,63,.12),0 0 26px rgba(255,210,63,.14)}
+.hb-sc{display:flex;align-items:center;gap:12px}#hbLight{margin-left:auto}#hbS.new{color:var(--yel);font-weight:600}
+.lives{display:flex;gap:4px}.lives i{width:9px;height:9px;border-radius:50%;background:#3a3456}.lives i.f{background:var(--grn)}
+.hb-scr{position:relative;flex:1;min-height:400px;border-radius:8px;overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.hb-scr canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hb-scr:focus,.hb-scr:focus-visible{outline:none} /* no yellow border around the picture, also not after a key press */
+.hb-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding-top:62px;background:rgba(28,22,54,.12);cursor:default}
+.hb-ov[hidden]{display:none}
+.hb-ov:has(p:not(:empty)){background:rgba(18,14,34,.62)}
+.hb-ov p{margin:0;font:700 24px "Inter Tight",sans-serif;color:#fff;text-shadow:0 2px 10px rgba(20,14,40,.9)}.hb-ov :is(p,small):empty{display:none}
+.hb-ov p.new{color:var(--yel);font-size:28px}.hb-ov small{margin-top:-8px;padding:0 12px;text-align:center;font-size:15px;color:#e0dbf3}
+.hb-play{font-family:"Press Start 2P";font-size:13px;background:var(--yel);color:#14121f;border:0;padding:16px 20px;cursor:pointer;box-shadow:4px 4px 0 #14121f;transition:transform .12s}
+.hb-play:active{transform:translate(2px,2px)}
+.hb-foot{display:flex;align-items:center;gap:16px;margin-top:12px;min-height:48px;color:var(--mute);font-size:14px}
+.hb-foot .btn{flex:none;min-width:120px}.hb-foot .btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+.hb-list{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.hb-list button{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:7px 10px;border:1px solid transparent;border-radius:10px;background:none;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.hb-l{width:38px;height:38px;border-radius:9px;display:grid;place-items:center}.hb-l svg{width:21px;height:21px}
+.hb-list b{display:block;font-size:16px;line-height:1.3}.hb-list small{display:block;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.hb-v{display:flex;gap:3px}.hb-v i{width:6px;height:16px;border-radius:2px;background:#3a3456}.hb-v .f{background:var(--grn)}
+.hb-list button:hover{background:rgba(255,255,255,.05)}
+.hb-list [aria-pressed=true]{background:rgba(255,210,63,.1);border-color:rgba(255,210,63,.5)}
+/* while playing: tools already on the ship are bright, the one on the crane is framed */
+.hb:has(.playing) .hb-list button:not(.in,.next){opacity:.5}
+.hb-list .next{border-color:var(--yel);background:rgba(255,210,63,.1)}

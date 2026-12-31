@@ -1,4 +1,7 @@
 @media(max-width:600px){
- .sk{grid-template-columns:minmax(0,7em) minmax(0,1fr)}
- .sk small{grid-column:1/-1;text-align:left;margin-top:-6px}
+ .hb-game{padding:10px}
+ .hb-scr{height:340px;min-height:0}
+ .hb-foot{min-height:72px}
+ .hb-sc{width:100%;justify-content:space-between}
+ .hb-ov p.new{font-size:23px}
 }

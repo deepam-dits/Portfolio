@@ -1,1 +1,4 @@
-/* tablet (601–1000px): no rules yet */
+@media(max-width:1000px){
+ .hb{grid-template-columns:minmax(0,1fr)}
+ .hb-scr{flex:none;height:430px}
+}

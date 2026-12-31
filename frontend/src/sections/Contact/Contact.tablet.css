@@ -2,3 +2,6 @@
  #contact .cg{grid-template-columns:minmax(0,1fr)}
  #contact .wrap{max-width:720px}
 }
+@media(max-width:1000px){
+ .ltk{margin-inline:auto}
+}

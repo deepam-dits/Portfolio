@@ -1,0 +1,5 @@
+@media(max-width:1000px){
+ .rm{height:min(860px,94vh)}
+ .rm-b{grid-template-columns:1fr;grid-template-rows:minmax(400px,1fr) auto}
+ .rm-p{border-left:0;border-top:1px solid var(--line);overflow:visible}
+}

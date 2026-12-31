@@ -1,0 +1,4 @@
+/* phone: text fills the full width, so the network is a little quieter */
+@media(max-width:600px){
+ body.go .netbg{opacity:.62}
+}

@@ -1,1 +1,3 @@
-/* phone (up to 600px): no rules yet */
+@media(max-width:600px){
+ .ti.here .cd{translate:none}
+}

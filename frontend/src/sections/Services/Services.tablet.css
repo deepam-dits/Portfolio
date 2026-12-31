@@ -1,1 +1,9 @@
-/* tablet (601–1000px): no rules yet */
+/* tablet and phone: the tabs become one row above the screen */
+@media(max-width:1000px){
+ .wb{grid-template-columns:minmax(0,1fr)}
+ .wb-tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}
+ .wb-tabs button{flex:none;min-height:44px;gap:8px}
+ .wb-did{min-height:66px;align-content:start}
+}
+/* two lines of text on every tab, so the window keeps one height */
+@media(min-width:601px) and (max-width:1000px){.wb-top p{min-height:3.2em}}

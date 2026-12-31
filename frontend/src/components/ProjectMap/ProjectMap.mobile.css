@@ -1,0 +1,18 @@
+@media(max-width:600px){
+ .rm{width:100vw;height:100dvh;border:0;border-radius:0}
+ .rm-b{display:block;overflow:auto;overscroll-behavior:contain}
+ .rm-h small{font-size:13px}
+ .rm-r{padding:4px}
+ .rm-r b{font-size:13px}
+ /* the steps stay in view under the map while it plays */
+ .rm-p{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--panel);padding:12px 14px;gap:8px 10px}
+ .rm-f,.rm-n{grid-column:1/-1}
+ .rm-n{margin:0;order:-1}
+ .rm-n:not(.full){display:none}
+ #rmGo{align-self:center;padding:0 12px;font-size:14px;min-width:112px}
+ .rm-p li:not(.now){display:none}
+ .rm-p ol{min-height:60px}
+ .rm-f{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
+ .rm-f button{flex:none}
+ .mm{flex-basis:200px}
+}

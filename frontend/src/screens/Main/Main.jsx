@@ -2,7 +2,9 @@
 // and the 404 screen for an unknown #address.
 import { useEffect, useState } from 'react';
 import CertViewer from '../../components/CertViewer/CertViewer';
+import LiveBackground from '../../components/LiveBackground/LiveBackground';
 import Modal from '../../components/Modal/Modal';
+import ProjectMap from '../../components/ProjectMap/ProjectMap';
 import Toast from '../../components/Toast/Toast';
 import Nav from '../../sections/Nav/Nav';
 import Hero from '../../sections/Hero/Hero';
@@ -53,6 +55,7 @@ export default function Main() {
 
   return (
     <>
+      <LiveBackground />
       <CertViewer />
       <a className="skip" href="#main">Skip to content</a>
       {lost && <NotFound onHome={backHome} />}
@@ -69,6 +72,7 @@ export default function Main() {
         <Contact />
       </main>
       <Footer />
+      <ProjectMap />
       <Modal />
       <Toast />
     </>

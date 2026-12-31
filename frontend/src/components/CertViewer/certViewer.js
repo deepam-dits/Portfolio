@@ -1,5 +1,5 @@
 import { $, esc } from '../../lib/helpers.js';
-import { CAREER, CERTS, ME, SKT } from '../../config/site-data.js';
+import { CAREER, CERTS, ME } from '../../config/site-data.js';
 
 {const d=$('#certDlg'),B=$('#cdB');
  const show=(i,tap)=>{const [n,o,y,u]=CERTS[i];$('#cdT').textContent=n;$('#cdS').textContent=o+' · '+y;
@@ -22,5 +22,4 @@ import { CAREER, CERTS, ME, SKT } from '../../config/site-data.js';
  $('#cdX').addEventListener('click',()=>d.close());
  d.addEventListener('click',e=>{if(e.target===d)d.close()});
  B.addEventListener('contextmenu',e=>e.preventDefault())}
-$('#skRows').innerHTML=SKT.map(([n,l,v])=>`<tr><td class="t">${esc(n)}</td><td>${esc(l)}</td><td class="lv" data-l="${v}">${'<i>■</i>'.repeat(5)}<span class="lvt ${v>=4?'a':''}">${v>=4?'Advanced':'Proficient'}</span></td></tr>`).join('');
 $('#tl').innerHTML=CAREER.map(([s,t,w,d])=>`<div class="ti${s==='now'?' q':''}"><i>${s==='now'?'…':'✓'}</i><div class="cd"><div class="w">${esc(w)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join('');

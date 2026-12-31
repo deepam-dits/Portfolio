@@ -23,5 +23,12 @@
 .tl{max-width:none}
 .ti .cd{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
 .ti .cd .w{display:inline-block;margin-bottom:6px}
-@media(max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.caps{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.stg:nth-child(3) .node::after{display:none}}
+@media(max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.stg:nth-child(3) .node::after{display:none}}
 @media(max-width:860px){.hg .game{margin-top:0}.hg,.work,.stack,.cg,.case.feat .bd{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* career path: a glowing dot travels down the line as the page scrolls and lights the job it reaches (careerPath.js) */
+.tl{position:relative}
+.tdot{position:absolute;left:12px;top:0;z-index:2;pointer-events:none}
+.tdot::before{content:"";position:absolute;left:-1.5px;bottom:0;width:3px;height:var(--tail,0px);border-radius:2px;background:linear-gradient(transparent,var(--yel))}
+.tdot::after{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 5px rgba(255,210,63,.22),0 0 26px 6px rgba(255,210,63,.55)}
+.ti .cd{transition:border-color .35s,box-shadow .35s,translate .35s}
+.ti.here .cd{translate:8px 0;border-color:var(--yel);box-shadow:0 0 0 1px rgba(255,210,63,.25),0 10px 40px rgba(255,210,63,.13)}

@@ -1,23 +1,19 @@
-/* what I do */
-.caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.cap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
-.cap svg{width:34px;height:34px;color:var(--yel);margin-bottom:14px}
-.cap h3{font-size:19px;margin-bottom:8px}
-.cap p{margin:0;color:var(--mute);font-size:15px}
-.cap{position:relative;display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s}
-.cap:hover{transform:translateY(-3px);border-color:#4a4370}
-.cap .ch{display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono";font-size:12px;color:var(--mute)}
-.cap .ch em{font-style:normal;color:var(--grn);display:inline-flex;align-items:center;gap:6px}
-.cap .ch em::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--grn);animation:pulse 1.4s infinite}
-.cap .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:rgba(255,210,63,.1)}
-.cap .ic svg{width:26px;height:26px;margin:0}
-.cap ul{margin:4px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}
-.cap li{padding:3px 0 3px 18px;position:relative}
-.cap li::before{content:"›";position:absolute;left:2px;color:var(--yel)}
-/* desktop and laptop: all five cards in one row. The section is as wide as the first one, so each card keeps close to its size */
-@media(min-width:1200px){
- #do .wrap{max-width:1360px}
- .caps{grid-template-columns:repeat(5,minmax(0,1fr))}
- .cap{padding:22px 18px}
- .cap h3{font-size:18px}
-}
+/* workbench: one window, tabs on the left, one screen on the right */
+.wb{display:grid;grid-template-columns:232px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(14,10,30,.28)}
+.wb-tabs{display:flex;flex-direction:column;gap:4px;padding:16px 12px;background:rgba(20,15,42,.28);border-right:1px solid var(--line)}
+.wb-tabs button{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--mute);font-weight:600;font-size:15px;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.wb-tabs svg{width:21px;height:21px;flex:none}
+.wb-tabs button:hover{color:var(--ink)}
+.wb-tabs [aria-selected=true]{background:rgba(255,210,63,.13);color:var(--yel)}
+.wb-main{padding:22px 24px;display:flex;flex-direction:column;gap:16px;outline:none}
+.wb-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.wb-top h3{font-size:22px}.wb-top p{margin:4px 0 0;color:var(--mute);font-size:15px}
+#wbGo{flex:none;min-width:190px;font-size:15px}
+#wbGo[aria-disabled=true]{opacity:.55;cursor:default;transform:none;box-shadow:none}
+/* every screen has the same height, so changing the tab never moves the page */
+.wb-scr{height:322px;border:1px solid #2f2a45;border-radius:12px;background:#0f0d1a;overflow:hidden;font-size:14px}
+.wb-say{display:flex;justify-content:space-between;gap:16px;min-height:1.6em;font-size:15px;color:#e0dbf3}
+.wb-say .good{color:var(--grn)}.wb-say .bad{color:#ff9384}.wb-say .warn{color:var(--yel)}
+.wb-say small{flex:none;color:var(--mute);font-size:13px}
+.wb-did{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;color:var(--mute)}
+.wb-did li::before{content:"›";color:var(--yel);font-weight:700;margin-right:8px}
