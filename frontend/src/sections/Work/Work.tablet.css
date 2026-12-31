@@ -1,6 +1,8 @@
 @media(max-width:1000px){
- .wk{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .wk button{min-height:40px}
  #workGrid{gap:18px}
  .pj-m .mm{height:92px}
  .pj-f .kinds,.pj-f .wgo{width:100%}
 }
+/* tablets: all six in one row */
+@media(min-width:601px) and (max-width:1000px){.wk{gap:5px}.wk button{padding:0 7px;gap:5px;font-size:13px}}

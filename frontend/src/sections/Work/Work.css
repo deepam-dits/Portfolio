@@ -5,13 +5,14 @@
 @keyframes pulse{50%{opacity:.3}}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-family:"JetBrains Mono";font-size:12px;background:var(--panel2);border:1px solid var(--line);padding:3px 8px;border-radius:4px}
-.wk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.wk button{display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:6px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
-.wk svg{width:24px;height:24px;color:var(--k)}
-.wk b{font-size:16px;line-height:1.25}.wk small{font-size:13px;line-height:1.3;color:var(--mute)}
-.wk button:hover{border-color:color-mix(in srgb,var(--k) 55%,var(--line))}
-.wk [aria-pressed=true]{border-color:var(--k);background:color-mix(in srgb,var(--k) 13%,var(--panel))}
-.wk-say{margin:16px 0 24px;color:var(--mute);min-height:1.6em}
+/* kinds of work: small buttons like the links in the menu bar */
+.wk{display:flex;flex-wrap:wrap;gap:8px}
+.wk button{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--mute);font-size:14px;white-space:nowrap;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.wk svg{width:15px;height:15px;flex:none;color:var(--k)}
+.wk b{font-weight:600}.wk small{font:600 12px "JetBrains Mono",monospace;opacity:.75}
+.wk button:hover{color:var(--ink);border-color:#4a4368}
+.wk [aria-pressed=true],.wk [aria-pressed=true]:hover{color:var(--k);border-color:color-mix(in srgb,var(--k) 45%,var(--line));background:color-mix(in srgb,var(--k) 13%,var(--panel))}
+.wk-say{margin:10px 0 20px;font-size:15px;color:var(--mute);min-height:1.6em}
 .kinds{display:flex;flex-wrap:wrap;gap:4px 16px}
 .kind{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--k)}.kind svg{width:16px;height:16px}
 .work [hidden]{display:none}

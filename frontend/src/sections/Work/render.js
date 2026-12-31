@@ -22,7 +22,7 @@ const cards = [...grid.children];
 let cat = 'all';
 const GRID = '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>';
 const count = (n) => `${n} ${n === 1 ? 'project' : 'projects'}`;
-const choice = (id, name, n, color, ic) => `<button type="button" data-c="${id}" style="--k:${color}">${icon(ic)}<b>${esc(name)}</b><small>${id === 'dev' ? 'Python · Go' : count(n)}</small></button>`;
+const choice = (id, name, n, color, ic) => `<button type="button" data-c="${id}" style="--k:${color}">${icon(ic)}<b>${esc(name)}</b><small aria-label="${count(n)}">${n}</small></button>`;
 bar.innerHTML = choice('all', 'All projects', WORK.length, 'var(--yel)', GRID) + CATS.map(([id, n, , color, ic]) => choice(id, n, WORK.filter((w) => w.cat.includes(id)).length, color, ic)).join('');
 function filter(move) {
   [...bar.children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === cat));
